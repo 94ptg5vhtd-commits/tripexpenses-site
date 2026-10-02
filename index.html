@@ -6,7 +6,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>TripExpenses - Group Travel & Bill Splitting for iOS</title>
+    <title>Roamabout - Group Travel & Bill Splitting for iOS</title>
     <link rel="icon" type="image/png" href="app-icon.png">
     <style>
         :root {
@@ -348,7 +348,7 @@
     <div id="inviteCard" class="invite-card">
         <div style="font-size: 48px; margin-bottom: 8px;">✈️</div>
         <h2 id="inviteGreeting" style="font-size: 28px; font-weight: 800; margin-bottom: 8px;">You're Invited to Join a Trip!</h2>
-        <p id="inviteSubtext" style="color: var(--text-muted); font-size: 16px;">Collaborate, split expenses, and track group spending on TripExpenses.</p>
+        <p id="inviteSubtext" style="color: var(--text-muted); font-size: 16px;">Collaborate, split expenses, and track group spending on Roamabout.</p>
         
         <div id="memberClaimBadge" style="display: none; margin: 14px auto 0; padding: 6px 18px; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 100px; color: #34D399; font-weight: 600; font-size: 14px; width: fit-content;">
             👤 Profile Pre-Assigned: <span id="memberNameDisplay" style="color: #FFFFFF; font-weight: 700; margin-left: 4px;"></span>
@@ -376,14 +376,14 @@
         </div>
 
         <div style="font-size: 13px; color: var(--text-muted); max-width: 520px; margin: 0 auto; line-height: 1.5; padding: 12px; background: rgba(31, 41, 55, 0.6); border-radius: 10px; border: 1px solid var(--border);">
-            <p><strong>Already have the app?</strong> Tap the purple <strong>Open in TripExpenses</strong> button above.</p>
+            <p><strong>Already have the app?</strong> Tap the purple <strong>Open in Roamabout</strong> button above.</p>
             <p style="margin-top: 6px;"><strong>First time joining?</strong> Install the app via your host's TestFlight invite or App Store, then tap this link again to automatically join and claim your profile!</p>
         </div>
     </div>
 
     <div class="hero">
-        <img src="app-icon.png" alt="TripExpenses Icon" class="app-icon">
-        <h1>TripExpenses</h1>
+        <img src="app-icon.png" alt="Roamabout Icon" class="app-icon">
+        <h1>Roamabout</h1>
         <p class="subtitle">The modern, offline-first group travel budget & bill splitting app for iOS.</p>
         
         <div class="badges">
@@ -409,7 +409,7 @@
         <div class="screenshot-gallery">
             <div class="screenshot-card">
                 <div class="screenshot-img-wrap">
-                    <img src="screenshots/dashboard.png?v=3" alt="TripExpenses Trips Dashboard">
+                    <img src="screenshots/dashboard.png?v=3" alt="Roamabout Trips Dashboard">
                 </div>
                 <div class="screenshot-caption">📱 Trips Dashboard</div>
                 <div class="screenshot-sub">Live countdowns & status</div>
@@ -582,7 +582,7 @@
         var tripCodeDisplay = document.getElementById('tripCodeDisplay');
         var openAppBtn = document.getElementById('openAppBtn');
 
-        var deepLink = "tripexpenses://join?code=" + encodeURIComponent(cleanCode);
+        var deepLink = "roamabout://join?code=" + encodeURIComponent(cleanCode);
 
         if (rawMember && rawMember.trim().length > 0) {
             var cleanMember = rawMember.trim();
@@ -592,7 +592,7 @@
                 inviteGreeting.textContent = "👋 Hi " + cleanMember + ", You're Invited!";
             }
             if (inviteSubtext) {
-                inviteSubtext.textContent = "You've been invited to join this trip on TripExpenses.";
+                inviteSubtext.textContent = "You've been invited to join this trip on Roamabout.";
             }
             if (memberClaimBadge && memberNameDisplay) {
                 memberNameDisplay.textContent = cleanMember;

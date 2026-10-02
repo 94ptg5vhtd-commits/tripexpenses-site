@@ -1,4 +1,4 @@
-// TripExpenses Web Companion
+// Roamabout Web Companion
 const firebaseConfig = {
   apiKey: "AIzaSyBknZDvToKhDpnJkUPos4Kf7MpAi_oqCxM",
   authDomain: "tripexpenses-64d08.firebaseapp.com",
@@ -30,11 +30,6 @@ try {
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-// Active Trip Context
-let currentTripDocId = null;
-let currentTripCode = null;
-let currentTripData = null;
-
 // UI Elements
 const codeInput = document.getElementById("codeInput");
 const loadTripBtn = document.getElementById("loadTripBtn");
@@ -50,11 +45,20 @@ const membersBalanceList = document.getElementById("membersBalanceList");
 const expensesList = document.getElementById("expensesList");
 
 // Auth Elements
+const appleSignInBtn = document.getElementById("appleSignInBtn");
 const googleSignInBtn = document.getElementById("googleSignInBtn");
+const qrPairingBtn = document.getElementById("qrPairingBtn");
 const userProfile = document.getElementById("userProfile");
 const userAvatar = document.getElementById("userAvatar");
 const userName = document.getElementById("userName");
 const signOutBtn = document.getElementById("signOutBtn");
+
+// QR Pairing Elements
+const qrPairingModal = document.getElementById("qrPairingModal");
+const closeQRPairingBtn = document.getElementById("closeQRPairingBtn");
+const qrCodeContainer = document.getElementById("qrCodeContainer");
+const pairingCodeDisplay = document.getElementById("pairingCodeDisplay");
+const pairingStatusText = document.getElementById("pairingStatusText");
 
 // Modal Elements
 const openAddExpenseBtn = document.getElementById("openAddExpenseBtn");
@@ -86,6 +90,8 @@ function generateUUID() {
 auth.onAuthStateChanged((user) => {
   if (user && !user.isAnonymous) {
     if (googleSignInBtn) googleSignInBtn.classList.add("hidden");
+    if (appleSignInBtn) appleSignInBtn.classList.add("hidden");
+    if (qrPairingBtn) qrPairingBtn.classList.add("hidden");
     if (userProfile) userProfile.classList.remove("hidden");
     if (userName) userName.textContent = user.displayName || user.email || "Member";
     if (userAvatar) {
@@ -97,10 +103,90 @@ auth.onAuthStateChanged((user) => {
       }
     }
   } else {
-    if (googleSignInBtn) googleSignInBtn.classList.remove("hidden");
-    if (userProfile) userProfile.classList.add("hidden");
+    // Check if paired via QR session
+    const pairedName = localStorage.getItem("pairedUserName");
+    if (pairedName) {
+      if (googleSignInBtn) googleSignInBtn.classList.add("hidden");
+      if (appleSignInBtn) appleSignInBtn.classList.add("hidden");
+      if (qrPairingBtn) qrPairingBtn.classList.add("hidden");
+      if (userProfile) userProfile.classList.remove("hidden");
+      if (userName) userName.textContent = pairedName;
+      if (userAvatar) userAvatar.style.display = "none";
+    } else {
+      if (googleSignInBtn) googleSignInBtn.classList.remove("hidden");
+      if (appleSignInBtn) appleSignInBtn.classList.remove("hidden");
+      if (qrPairingBtn) qrPairingBtn.classList.remove("hidden");
+      if (userProfile) userProfile.classList.add("hidden");
+    }
   }
 });
+
+// Apple Sign-In Handler
+if (appleSignInBtn) {
+  appleSignInBtn.addEventListener("click", async () => {
+    const provider = new firebase.auth.OAuthProvider('apple.com');
+    provider.addScope('email');
+    provider.addScope('name');
+    try {
+      await auth.signInWithPopup(provider);
+    } catch (err) {
+      console.warn("Popup Apple sign-in error, falling back to redirect:", err);
+      try {
+        await auth.signInWithRedirect(provider);
+      } catch (redirectErr) {
+        alert("Sign-in with Apple failed: " + (err.message || redirectErr.message));
+      }
+    }
+  });
+}
+
+// Handle redirect auth completion (e.g. Safari ITP redirect from Apple/Google)
+auth.getRedirectResult().catch((err) => {
+  if (err && err.code !== "auth/null-user") {
+    console.warn("Redirect auth result notice:", err);
+  }
+});
+
+// FX Rate Caching (6-hour TTL via sessionStorage)
+const fxRateMemoryCache = new Map();
+async function fetchExchangeRateToAUD(curr) {
+  if (curr === "AUD") return 1.0;
+  const cacheKey = `fx_rate_${curr}_AUD`;
+  try {
+    const cached = sessionStorage.getItem(cacheKey);
+    if (cached) {
+      const parsed = JSON.parse(cached);
+      if (Date.now() - parsed.ts < 6 * 3600 * 1000 && typeof parsed.rate === "number") {
+        return parsed.rate;
+      }
+    }
+  } catch (_) {}
+
+  if (fxRateMemoryCache.has(curr)) {
+    return fxRateMemoryCache.get(curr);
+  }
+
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 3500);
+    const rateRes = await fetch(`https://api.frankfurter.app/latest?from=${encodeURIComponent(curr)}&to=AUD`, { signal: controller.signal });
+    clearTimeout(timeoutId);
+    if (rateRes.ok) {
+      const rateData = await rateRes.json();
+      if (rateData && rateData.rates && typeof rateData.rates.AUD === "number") {
+        const rate = rateData.rates.AUD;
+        fxRateMemoryCache.set(curr, rate);
+        try {
+          sessionStorage.setItem(cacheKey, JSON.stringify({ rate, ts: Date.now() }));
+        } catch (_) {}
+        return rate;
+      }
+    }
+  } catch (fxErr) {
+    console.warn("Could not fetch Frankfurter rate for " + curr + ", defaulting to 1.0:", fxErr);
+  }
+  return 1.0;
+}
 
 // Google Sign-In Handler
 if (googleSignInBtn) {
@@ -119,10 +205,142 @@ if (googleSignInBtn) {
   });
 }
 
+// QR Device Pairing Handler (WhatsApp Web style)
+let pairingUnsubscribe = null;
+let pairingTimer = null;
+
+function closePairingModal() {
+  if (qrPairingModal) qrPairingModal.classList.add("hidden");
+  if (pairingUnsubscribe) {
+    pairingUnsubscribe();
+    pairingUnsubscribe = null;
+  }
+  if (pairingTimer) {
+    clearInterval(pairingTimer);
+    pairingTimer = null;
+  }
+}
+
+if (closeQRPairingBtn) {
+  closeQRPairingBtn.addEventListener("click", closePairingModal);
+}
+
+if (qrPairingBtn) {
+  qrPairingBtn.addEventListener("click", async () => {
+    if (!qrPairingModal) return;
+    qrPairingModal.classList.remove("hidden");
+    qrCodeContainer.innerHTML = '<div class="spinner"></div>';
+
+    // High-entropy 64-bit cryptographic random session ID
+    let pairingId = "";
+    let clientKey = "";
+    if (window.crypto && window.crypto.getRandomValues) {
+      const array = new Uint8Array(8);
+      window.crypto.getRandomValues(array);
+      const secureHex = Array.from(array, b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+      pairingId = "TRIP-" + secureHex;
+
+      const keyArray = new Uint8Array(16);
+      window.crypto.getRandomValues(keyArray);
+      clientKey = Array.from(keyArray, b => b.toString(16).padStart(2, '0')).join('');
+    } else {
+      const fallbackHex = Math.floor(10000000 + Math.random() * 90000000).toString(16).toUpperCase();
+      pairingId = "TRIP-" + fallbackHex;
+      clientKey = Math.random().toString(36).substring(2);
+    }
+
+    if (pairingCodeDisplay) pairingCodeDisplay.textContent = pairingId;
+    if (pairingStatusText) {
+      pairingStatusText.style.color = "#6366F1";
+      pairingStatusText.textContent = "Waiting for iPhone scan... (120s)";
+    }
+
+    try {
+      await db.collection("devicePairings").doc(pairingId).set({
+        status: "pending",
+        clientPublicKey: clientKey,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        expiresAt: Date.now() + 120000
+      });
+
+      qrCodeContainer.innerHTML = "";
+      if (typeof QRCode !== "undefined") {
+        new QRCode(qrCodeContainer, {
+          text: `tripexpenses://pair?id=${pairingId}&key=${clientKey}`,
+          width: 180,
+          height: 180,
+          colorDark: "#1E1B4B",
+          colorLight: "#FFFFFF",
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        qrCodeContainer.innerHTML = `<p style="font-size:13px;color:#475569;font-weight:600;">Pairing Code: <strong>${pairingId}</strong></p>`;
+      }
+
+      let secondsLeft = 120;
+      pairingTimer = setInterval(() => {
+        secondsLeft -= 1;
+        if (secondsLeft <= 0) {
+          clearInterval(pairingTimer);
+          if (pairingStatusText) {
+            pairingStatusText.textContent = "Pairing session expired. Please reopen.";
+            pairingStatusText.style.color = "#EF4444";
+          }
+        } else if (pairingStatusText) {
+          pairingStatusText.textContent = `Waiting for iPhone scan... (${secondsLeft}s)`;
+        }
+      }, 1000);
+
+      pairingUnsubscribe = db.collection("devicePairings").doc(pairingId).onSnapshot(async (snap) => {
+        if (!snap.exists) return;
+        const data = snap.data();
+        if (data && data.status === "authorized") {
+          if (data.clientKey && data.clientKey !== clientKey) {
+            console.error("Pairing key mismatch!");
+            return;
+          }
+          clearInterval(pairingTimer);
+          if (pairingStatusText) {
+            pairingStatusText.textContent = `Linked! Welcome, ${data.displayName || "Traveler"}! 🎉`;
+            pairingStatusText.style.color = "#10B981";
+          }
+          localStorage.setItem("pairedUserName", data.displayName || "Traveler");
+          localStorage.setItem("pairedUserUid", data.authorizedUid || "");
+
+          if (userName) userName.textContent = data.displayName || "Traveler";
+          if (userProfile) userProfile.classList.remove("hidden");
+          if (googleSignInBtn) googleSignInBtn.classList.add("hidden");
+          if (appleSignInBtn) appleSignInBtn.classList.add("hidden");
+          if (qrPairingBtn) qrPairingBtn.classList.add("hidden");
+
+          // Clean up pairing document after successful handshake
+          try {
+            await db.collection("devicePairings").doc(pairingId).delete();
+          } catch (delErr) {
+            console.warn("Pairing cleanup warning:", delErr);
+          }
+
+          setTimeout(() => {
+            closePairingModal();
+          }, 1500);
+        }
+      });
+    } catch (err) {
+      console.error("Pairing session error:", err);
+      if (pairingStatusText) {
+        pairingStatusText.textContent = "Could not create pairing session: " + err.message;
+        pairingStatusText.style.color = "#EF4444";
+      }
+    }
+  });
+}
+
 // Sign-Out Handler
 if (signOutBtn) {
   signOutBtn.addEventListener("click", async () => {
     try {
+      localStorage.removeItem("pairedUserName");
+      localStorage.removeItem("pairedUserUid");
       await auth.signOut();
       await auth.signInAnonymously();
     } catch (err) {
@@ -145,6 +363,27 @@ function escapeHTML(str) {
   return String(str || '').replace(/[&<>'"]/g, 
     tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
   );
+}
+
+const CURRENCY_SYMBOLS = {
+  USD: "$", AUD: "A$", CAD: "C$", NZD: "NZ$", SGD: "S$", HKD: "HK$",
+  EUR: "€", GBP: "£", JPY: "¥", CNY: "¥", KRW: "₩", INR: "₹",
+  IDR: "Rp", THB: "฿", VND: "₫", PHP: "₱", MYR: "RM", CHF: "CHF",
+  SEK: "kr", NOK: "kr", DKK: "kr", AED: "AED", SAR: "SAR", TWD: "NT$"
+};
+const ZERO_DECIMAL_CURRENCIES = new Set(["JPY", "KRW", "VND", "IDR"]);
+
+function formatCurrency(amount, currency = "AUD", showCode = false) {
+  const sym = CURRENCY_SYMBOLS[currency] || (currency + " ");
+  const isZeroDec = ZERO_DECIMAL_CURRENCIES.has(currency);
+  const num = Number(amount) || 0;
+  const formattedNum = isZeroDec
+    ? Math.round(num).toLocaleString()
+    : num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  if (showCode) {
+    return `${sym}${formattedNum} ${currency}`;
+  }
+  return `${sym}${formattedNum}`;
 }
 
 function showError(msg) {
@@ -287,9 +526,16 @@ function renderExpensesAndBalances(trip, expenses = [], settlements = []) {
     }
     const cost = rawAmount * effectiveRate;
 
-    if (payer && balances[payer] !== undefined) {
-      balances[payer] += cost;
-    }
+    // Payers credit (supports single payer or joint payers)
+    const payer = exp.paidBy;
+    const jointPayers = Array.isArray(exp.jointPayers) ? exp.jointPayers : [];
+    const effectivePayers = jointPayers.length > 0 ? jointPayers : (payer ? [payer] : []);
+    const creditPerPayer = effectivePayers.length > 0 ? (cost / effectivePayers.length) : 0;
+    effectivePayers.forEach(p => {
+      if (balances[p] !== undefined) {
+        balances[p] += creditPerPayer;
+      }
+    });
 
     if (exp.isItemizedSplit && exp.customSplitAmounts) {
       for (const [member, share] of Object.entries(exp.customSplitAmounts)) {
@@ -299,12 +545,19 @@ function renderExpensesAndBalances(trip, expenses = [], settlements = []) {
       }
     } else {
       const split = exp.splitForMembers && exp.splitForMembers.length > 0 ? exp.splitForMembers : members;
-      const perPerson = split.length > 0 ? (cost / split.length) : 0;
+      const headcounts = trip.memberHeadcounts || {};
+      let totalHC = 0;
       split.forEach(m => {
-        if (balances[m] !== undefined) {
-          balances[m] -= perPerson;
-        }
+        totalHC += Math.max(1, Number(headcounts[m]) || 1);
       });
+      if (totalHC > 0) {
+        split.forEach(m => {
+          if (balances[m] !== undefined) {
+            const mHC = Math.max(1, Number(headcounts[m]) || 1);
+            balances[m] -= (cost * mHC) / totalHC;
+          }
+        });
+      }
     }
   });
 
@@ -327,13 +580,13 @@ function renderExpensesAndBalances(trip, expenses = [], settlements = []) {
     div.className = "balance-item";
 
     let valClass = "val-zero";
-    let formatted = "$0.00";
+    let formatted = formatCurrency(0, currency);
     if (net > 0.01) {
       valClass = "val-positive";
-      formatted = `+${currency} $${net.toFixed(2)}`;
+      formatted = `+${formatCurrency(net, currency, true)}`;
     } else if (net < -0.01) {
       valClass = "val-negative";
-      formatted = `-${currency} $${Math.abs(net).toFixed(2)}`;
+      formatted = `-${formatCurrency(Math.abs(net), currency, true)}`;
     }
 
     div.innerHTML = `
@@ -354,10 +607,10 @@ function renderExpensesAndBalances(trip, expenses = [], settlements = []) {
       const sDiv = document.createElement("div");
       sDiv.className = "balance-item";
       sDiv.style.opacity = "0.85";
-      const sAmt = Number(s.amountAUD || 0).toFixed(2);
+      const sAmt = Number(s.amountAUD || 0);
       sDiv.innerHTML = `
         <span class="balance-name">✓ ${escapeHTML(s.fromMember)} → ${escapeHTML(s.toMember)}</span>
-        <span class="balance-val val-zero">${escapeHTML(sAmt)} AUD</span>
+        <span class="balance-val val-zero">${escapeHTML(formatCurrency(sAmt, currency, true))}</span>
       `;
       membersBalanceList.appendChild(sDiv);
     });
@@ -377,17 +630,18 @@ function renderExpensesAndBalances(trip, expenses = [], settlements = []) {
     const div = document.createElement("div");
     div.className = "expense-item";
     const title = exp.title || "Expense";
-    const amount = Number(exp.amount || 0).toFixed(2);
+    const rawAmt = Number(exp.amount || 0);
     const curr = exp.currency || currency;
     const paidBy = exp.paidBy || "Unknown";
     const category = exp.category || "General";
+    const formattedAmount = formatCurrency(rawAmt, curr, true);
 
     div.innerHTML = `
       <div>
         <div class="expense-title">${escapeHTML(title)}</div>
         <div class="expense-subtitle">${escapeHTML(category)} • Paid by ${escapeHTML(paidBy)}</div>
       </div>
-      <div class="expense-amount">${escapeHTML(amount)} ${escapeHTML(curr)}</div>
+      <div class="expense-amount">${escapeHTML(formattedAmount)}</div>
     `;
     expensesList.appendChild(div);
   });
@@ -519,24 +773,8 @@ if (addExpenseForm) {
       const user = auth.currentUser;
       const createdBy = (user && !user.isAnonymous) ? (user.displayName || user.email || "Web User") : (paidBy || "Web User");
 
-      // Fetch live exchange rate if currency is not AUD (bounded with 3.5s timeout)
-      let exchangeRateToAUD = 1.0;
-      if (currency !== "AUD") {
-        try {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 3500);
-          const rateRes = await fetch(`https://api.frankfurter.app/latest?from=${encodeURIComponent(currency)}&to=AUD`, { signal: controller.signal });
-          clearTimeout(timeoutId);
-          if (rateRes.ok) {
-            const rateData = await rateRes.json();
-            if (rateData && rateData.rates && typeof rateData.rates.AUD === "number") {
-              exchangeRateToAUD = rateData.rates.AUD;
-            }
-          }
-        } catch (fxErr) {
-          console.warn("Could not fetch Frankfurter rate for " + currency + ", defaulting to 1.0:", fxErr);
-        }
-      }
+      // Fetch live exchange rate with sessionStorage caching & timeout fallback
+      const exchangeRateToAUD = await fetchExchangeRateToAUD(currency);
 
       const newExpenseData = {
         id: newExpId,
@@ -554,7 +792,7 @@ if (addExpenseForm) {
         date: firebase.firestore.Timestamp.now(),
         updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
         createdBy: createdBy,
-        notes: "Logged via TripExpenses Web Companion"
+        notes: "Logged via Roamabout Web Companion"
       };
 
       await db.collection("trips").doc(currentTripDocId).collection("expenses").doc(newExpId).set(newExpenseData);
