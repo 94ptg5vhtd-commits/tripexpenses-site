@@ -266,7 +266,7 @@ if (qrPairingBtn) {
       qrCodeContainer.innerHTML = "";
       if (typeof QRCode !== "undefined") {
         new QRCode(qrCodeContainer, {
-          text: `tripexpenses://pair?id=${pairingId}&key=${clientKey}`,
+          text: `roamabout://pair?id=${pairingId}&key=${clientKey}`,
           width: 180,
           height: 180,
           colorDark: "#1E1B4B",
@@ -301,13 +301,13 @@ if (qrPairingBtn) {
           }
           clearInterval(pairingTimer);
           if (pairingStatusText) {
-            pairingStatusText.textContent = `Linked! Welcome, ${data.displayName || "Traveler"}! 🎉`;
+            pairingStatusText.textContent = `Linked! Welcome, ${data.displayName || "Traveller"}! 🎉`;
             pairingStatusText.style.color = "#10B981";
           }
-          localStorage.setItem("pairedUserName", data.displayName || "Traveler");
+          localStorage.setItem("pairedUserName", data.displayName || "Traveller");
           localStorage.setItem("pairedUserUid", data.authorizedUid || "");
 
-          if (userName) userName.textContent = data.displayName || "Traveler";
+          if (userName) userName.textContent = data.displayName || "Traveller";
           if (userProfile) userProfile.classList.remove("hidden");
           if (googleSignInBtn) googleSignInBtn.classList.add("hidden");
           if (appleSignInBtn) appleSignInBtn.classList.add("hidden");
@@ -830,7 +830,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const iosBanner = document.getElementById("iosBanner");
     const openAppBtn = document.getElementById("openAppBtn");
     if (iosBanner && openAppBtn && isRealIOS) {
-      let deepLink = `tripexpenses://join?code=${encodeURIComponent(initialCode.toUpperCase())}`;
+      let deepLink = `roamabout://join?code=${encodeURIComponent(initialCode.toUpperCase())}`;
       if (queryMember) {
         deepLink += `&member=${encodeURIComponent(queryMember)}`;
       }

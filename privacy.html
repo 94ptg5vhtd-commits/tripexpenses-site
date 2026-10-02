@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -151,7 +151,7 @@
     </div>
 
     <div class="highlight-box">
-        <p><strong>Core Privacy Commitment:</strong> Roamabout does not sell, rent, or monetize your personal data. We do not run third-party advertising SDKs, tracking pixels, or data brokers. Your financial records and travel receipts belong solely to you and your travel group.</p>
+        <p><strong>Core Privacy Commitment:</strong> Roamabout does not sell, rent, or monetise your personal data. We do not run third-party advertising SDKs, tracking pixels, or data brokers. Your financial records and travel receipts belong solely to you and your travel group.</p>
     </div>
 
     <h2>1. Information We Collect and How We Use It</h2>
@@ -160,7 +160,7 @@
         <li><strong>Trip & Expense Information:</strong> Expense titles, amounts, foreign currencies, exchange rates, categories, and split ratios that you create. This data is saved locally on your device via SwiftData and synced securely to Cloud Firestore when sharing trips with group members.</li>
         <li><strong>Receipt Scanning & AI Vision (Guidelines 5.1.1(i) & 5.1.2(i)):</strong> 
             <ul>
-                <li><em>Local On-Device Processing:</em> By default, receipt photos scanned using the camera or photo picker are analyzed directly on your device using Apple's Vision framework (OCR). Text extraction runs entirely on your iPhone's Neural Engine without internet transmission.</li>
+                <li><em>Local On-Device Processing:</em> By default, receipt photos scanned using the camera or photo picker are analysed directly on your device using Apple's Vision framework (OCR). Text extraction runs entirely on your iPhone's Neural Engine without internet transmission.</li>
                 <li><em>Third-Party AI Service (Google Cloud Gemini API):</em> For complex, crumpled, or multi-item handwritten receipts, you may explicitly opt to use Cloud AI enhancement.
                     <ul>
                         <li><strong>What Data is Sent:</strong> The receipt photo or document image you select/capture, including visible text such as merchant name, date, item descriptions, and prices.</li>
@@ -177,7 +177,7 @@
         <li><strong>Contacts (Optional):</strong> If you use the native iOS contact picker to invite friends or autofill payment details, the contact data is accessed purely on-device at the moment of selection. We never upload or scrape your address book.</li>
     </ul>
 
-    <h2>2. Cloud Synchronization & Multi-User Sharing</h2>
+    <h2>2. Cloud Synchronisation & Multi-User Sharing</h2>
     <p>When you share a trip via a 6-character code or secret invite link:</p>
     <ul>
         <li>Trip and expense records are encrypted in transit and stored in Google Firebase Cloud Firestore.</li>
@@ -189,10 +189,10 @@
     <p>All in-app purchases and subscriptions (Roamabout Pro) are handled securely through Apple's StoreKit 2 and App Store infrastructure. We do not collect or store your credit card numbers, billing addresses, or banking credentials.</p>
 
     <h2>4. Third-Party Services & Data Protection Standards</h2>
-    <p>Roamabout utilizes minimal, strictly audited third-party infrastructure. We confirm that all third parties provide the same or equal protection of user personal data:</p>
+    <p>Roamabout utilises minimal, strictly audited third-party infrastructure. We confirm that all third parties provide the same or equal protection of user personal data:</p>
     <ul>
         <li><strong>Apple Inc.:</strong> App Store distribution, StoreKit transaction validation, and on-device Vision OCR framework.</li>
-        <li><strong>Google Firebase:</strong> Cloud Firestore for encrypted real-time group synchronization and Firebase Anonymous Authentication.</li>
+        <li><strong>Google Firebase:</strong> Cloud Firestore for encrypted real-time group synchronisation and Firebase Anonymous Authentication.</li>
         <li><strong>Google Cloud (Gemini API):</strong> Zero-retention, ephemeral multi-modal artificial intelligence for receipt parsing. All data is processed under enterprise data protection commitments ensuring zero storage and zero model training.</li>
         <li><strong>Exchange Rate APIs:</strong> Open-access foreign currency lookup for foreign exchange conversion. No personal user data is ever transmitted.</li>
     </ul>
