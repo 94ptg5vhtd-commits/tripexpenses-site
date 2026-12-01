@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';">
     <title>Privacy Policy - Roamabout</title>
     <link rel="icon" type="image/png" href="app-icon.png">
     <style>
@@ -146,38 +148,31 @@
         <img src="app-icon.png" alt="Roamabout App Icon">
         <div class="header-title">
             <h1>Privacy Policy</h1>
-            <p>Last Updated: October 2, 2026 • Version 1.0</p>
+            <p>Last Updated: November 16, 2026 • Version 1.2</p>
         </div>
     </div>
 
     <div class="highlight-box">
-        <p><strong>Core Privacy Commitment:</strong> Roamabout does not sell, rent, or monetise your personal data. We do not run third-party advertising SDKs, tracking pixels, or data brokers. Your financial records and travel receipts belong solely to you and your travel group.</p>
+        <p><strong>Core Privacy Commitment:</strong> Roamabout does not sell, rent, or monetize your personal data. We do not run third-party advertising SDKs, tracking pixels, or data brokers. Your financial records and travel receipts belong solely to you and your travel group.</p>
     </div>
 
     <h2>1. Information We Collect and How We Use It</h2>
     <p>Roamabout is designed with an offline-first architecture. The information processed by the app includes:</p>
     <ul>
-        <li><strong>Trip & Expense Information:</strong> Expense titles, amounts, foreign currencies, exchange rates, categories, and split ratios that you create. This data is saved locally on your device via SwiftData and synced securely to Cloud Firestore when sharing trips with group members.</li>
-        <li><strong>Receipt Scanning & AI Vision (Guidelines 5.1.1(i) & 5.1.2(i)):</strong> 
+        <li><strong>Trip, Expense &amp; Cash Kitty Information:</strong> Expense titles, amounts, foreign currencies, exchange rates, categories, split ratios, shared Cash Kitty pots, and flight disruption claim drafts that you create. This data is saved locally on your device via SwiftData and synced securely to Cloud Firestore when sharing trips with group members.</li>
+        <li><strong>Post-Arrival Flight Delay Verification (Optional / Pro):</strong> Statutory passenger protection badges (<code>UK261</code>, <code>EU261</code>, <code>Canada APPR</code>, <code>US DOT</code>) are calculated 100% offline on your device. For Roamabout Pro or Pro-hosted trips, post-landing arrival delay verification transmits strictly the public commercial flight number, scheduled date, and IATA airport codes—never passenger names, booking references, or Travel Vault identity documents.</li>
+        <li><strong>Receipt, Menu &amp; Sign AI Vision (Tiered Privacy Architecture):</strong> 
             <ul>
-                <li><em>Local On-Device Processing:</em> By default, receipt photos scanned using the camera or photo picker are analysed directly on your device using Apple's Vision framework (OCR). Text extraction runs entirely on your iPhone's Neural Engine without internet transmission.</li>
-                <li><em>Third-Party AI Service (Google Cloud Gemini API):</em> For complex, crumpled, or multi-item handwritten receipts, you may explicitly opt to use Cloud AI enhancement.
-                    <ul>
-                        <li><strong>What Data is Sent:</strong> The receipt photo or document image you select/capture, including visible text such as merchant name, date, item descriptions, and prices.</li>
-                        <li><strong>How It is Collected:</strong> Captured or picked directly by the user within the expense creation screen.</li>
-                        <li><strong>Who It is Sent To:</strong> Google LLC (Google Cloud Gemini API servers).</li>
-                        <li><strong>All Uses of That Data:</strong> Exclusively for optical character recognition and parsing structured expense line items into your app form. Never used for user profiling, advertising, or marketing.</li>
-                        <li><strong>User Permission & Control:</strong> Transmitted only after you grant explicit in-app consent via our AI transparency prompt. You can revoke this permission at any time in App Settings &gt; Receipt AI Assistance.</li>
-                        <li><strong>Third-Party Protection Guarantee:</strong> In accordance with Guideline 5.1.2(i), we confirm that Google LLC provides equal or greater protection of user data, operating under strict SOC 2, ISO 27001, and GDPR enterprise standards. Under Google Cloud API terms, receipt data is encrypted in transit via TLS 1.3, processed ephemerally in volatile memory, never stored on disk, and never used to train Google's artificial intelligence or machine learning models.</li>
-                    </ul>
-                </li>
+                <li><em>Local On-Device Processing (Receipts Only):</em> Standard receipt total and line-item scanning can run directly on your device using Apple's Vision framework (OCR) on your iPhone's Neural Engine with zero cloud transmission.</li>
+                <li><em>Financial Receipts — Private Cloud AI Tier (Zero Model Training):</em> When you use Cloud AI to scan or enhance a financial receipt in Add/Edit Expense, the compressed receipt image (~150 KB) is transmitted over encrypted TLS 1.3 strictly to our <strong>paid, private Google Cloud Gemini endpoint</strong>. Financial receipts are processed ephemerally in volatile memory solely to extract line items and totals, are immediately discarded, are <strong>never</strong> stored on remote servers, and are <strong>never used to train artificial intelligence models</strong>. Receipt photos remain stored exclusively in your iPhone's local sandbox storage.</li>
+                <li><em>Menus, Signs &amp; Public Discovery — Standard Cloud AI Tier with Private Fallback:</em> Because the Menu &amp; Sign Translator and public destination discovery handle non-sensitive public information (such as restaurant menus, street stall price boards, information signs, and public venue hours) and require multi-language translation without an offline fallback, requests are routed first through Google Gemini's standard tier (where non-sensitive menu, sign, or public venue queries may be reviewed or used by Google in accordance with Google's standard API terms to improve AI models), with automatic fallback to our paid private endpoint if standard-tier rate limits are reached. Do not scan sensitive personal or financial documents in the Menu &amp; Sign Translator—use Add Expense for financial receipts or the hardware-encrypted Travel Vault for personal IDs.</li>
             </ul>
         </li>
         <li><strong>Location Data (Optional):</strong> If you grant location access, Roamabout records the GPS coordinate (latitude and longitude) of an expense solely to display it on your personal travel map. Location is never tracked continuously in the background and is never shared with third parties.</li>
         <li><strong>Contacts (Optional):</strong> If you use the native iOS contact picker to invite friends or autofill payment details, the contact data is accessed purely on-device at the moment of selection. We never upload or scrape your address book.</li>
     </ul>
 
-    <h2>2. Cloud Synchronisation & Multi-User Sharing</h2>
+    <h2>2. Cloud Synchronization &amp; Multi-User Sharing</h2>
     <p>When you share a trip via a 6-character code or secret invite link:</p>
     <ul>
         <li>Trip and expense records are encrypted in transit and stored in Google Firebase Cloud Firestore.</li>
@@ -185,19 +180,29 @@
         <li>Only members with your trip’s cryptographic link or explicit host approval can read or modify shared trip expenses.</li>
     </ul>
 
-    <h2>3. In-App Purchases & Subscriptions</h2>
-    <p>All in-app purchases and subscriptions (Roamabout Pro) are handled securely through Apple's StoreKit 2 and App Store infrastructure. We do not collect or store your credit card numbers, billing addresses, or banking credentials.</p>
-
-    <h2>4. Third-Party Services & Data Protection Standards</h2>
-    <p>Roamabout utilises minimal, strictly audited third-party infrastructure. We confirm that all third parties provide the same or equal protection of user personal data:</p>
+    <h2>3. Travel Documents &amp; Identity Security (Passports, Visas, and Tickets)</h2>
+    <p>The Travel Vault allows you to store sensitive identification documents, passport cards, visas, boarding passes, and local reference copies. Security for this feature is implemented with strict zero-knowledge, on-device principles:</p>
     <ul>
-        <li><strong>Apple Inc.:</strong> App Store distribution, StoreKit transaction validation, and on-device Vision OCR framework.</li>
-        <li><strong>Google Firebase:</strong> Cloud Firestore for encrypted real-time group synchronisation and Firebase Anonymous Authentication.</li>
-        <li><strong>Google Cloud (Gemini API):</strong> Zero-retention, ephemeral multi-modal artificial intelligence for receipt parsing. All data is processed under enterprise data protection commitments ensuring zero storage and zero model training.</li>
-        <li><strong>Exchange Rate APIs:</strong> Open-access foreign currency lookup for foreign exchange conversion. No personal user data is ever transmitted.</li>
+        <li><strong>Apple iOS Class A Data Protection:</strong> All vault files are written to disk using <code>completeFileProtection</code> (Class A). Under Apple's hardware security architecture, decryption keys are purged from device RAM by the iOS kernel the instant your screen sleeps or the iPhone locks.</li>
+        <li><strong>AES-256-GCM Envelope Encryption:</strong> Every document image and PDF is sealed with Galois/Counter Mode authenticated symmetric encryption via Apple's native CryptoKit, preventing unauthorized access or data tampering.</li>
+        <li><strong>Isolated App Sandbox:</strong> Vault files are kept in an isolated application container directory completely inaccessible to other installed apps, web scripts, or system photo library access permissions.</li>
+        <li><strong>Biometric Hardware Gate:</strong> Access requires biometric authentication (Face ID, Touch ID, or Optic ID) backed by Apple's Secure Enclave processor. The vault automatically locks the moment the application is backgrounded or minimized.</li>
+        <li><strong>Strictly Local — Zero Cloud Transmission:</strong> Unlike shared group expenses and itineraries, items stored in your vault are 100% strictly local to your personal device. They are NEVER uploaded to Firebase, transmitted to cloud servers, or shared with other trip members.</li>
     </ul>
 
-    <h2>5. Data Retention & Deletion</h2>
+    <h2>4. In-App Purchases &amp; Subscriptions</h2>
+    <p>All in-app purchases and subscriptions (Roamabout Pro) are handled securely through Apple's StoreKit 2 and App Store infrastructure. We do not collect or store your credit card numbers, billing addresses, or banking credentials.</p>
+
+    <h2>5. Third-Party Services</h2>
+    <p>Roamabout utilizes minimal, strictly necessary third-party infrastructure:</p>
+    <ul>
+        <li><strong>Apple Inc.:</strong> App Store distribution, StoreKit transaction validation, and Vision OCR framework.</li>
+        <li><strong>Google Firebase:</strong> Cloud Firestore for real-time group synchronization and Firebase Anonymous Authentication.</li>
+        <li><strong>Google Gemini AI:</strong> Paid private zero-retention API tier for financial receipt line-item parsing (never used to train AI models), and standard API tier with private-tier fallback for public Menu &amp; Sign translations and public destination discovery.</li>
+        <li><strong>Exchange Rate &amp; Flight Status APIs:</strong> Foreign currency exchange lookups and post-arrival commercial flight delay verification (queried strictly by public flight number and date without personal passenger data).</li>
+    </ul>
+
+    <h2>6. Data Retention & Deletion</h2>
     <p>You maintain full control over your data:</p>
     <ul>
         <li>Deleting a trip inside the app permanently deletes all associated local expenses and debt settlements.</li>
@@ -205,10 +210,10 @@
         <li>You can reset or wipe all app data at any time by uninstalling the application.</li>
     </ul>
 
-    <h2>6. Children's Privacy</h2>
+    <h2>7. Children's Privacy</h2>
     <p>Roamabout is not intended for or directed towards children under the age of 13. We do not knowingly collect personal information from children.</p>
 
-    <h2>7. Contact & Inquiries</h2>
+    <h2>8. Contact & Inquiries</h2>
     <p>If you have any questions or feedback regarding this Privacy Policy or your data, please contact us at:</p>
     <p><strong>Entity:</strong> JLam Solutions (ABN: 55 450 695 789)</p>
     <p><strong>Email:</strong> <a href="mailto:support@jlamsolutions.com.au">support@jlamsolutions.com.au</a></p>
@@ -223,7 +228,7 @@
             <span>•</span>
             <a href="terms.html">Terms of Use</a>
         </div>
-        <p>© 2026 JLam Solutions. All rights reserved.</p>
+        <p>© 2026 JLam Solutions (ABN: 55 450 695 789). All rights reserved.</p>
     </div>
 </div>
 

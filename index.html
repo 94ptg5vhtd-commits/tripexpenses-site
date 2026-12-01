@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="apple-itunes-app" content="app-id=6812955865">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';">
     <title>Roamabout - Group Travel & Bill Splitting for iOS</title>
     <link rel="icon" type="image/png" href="app-icon.png">
+    <script src="invite.js" defer></script>
     <style>
         :root {
             --primary: #4F46E5;
@@ -63,7 +64,57 @@
             font-size: 20px;
             color: var(--text-muted);
             max-width: 600px;
-            margin: 0 auto 32px;
+            margin: 0 auto 28px;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 34px;
+        }
+
+        .btn-appstore {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            background: #000000;
+            color: #FFFFFF !important;
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            border-radius: 14px;
+            padding: 10px 22px;
+            text-decoration: none !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 24px rgba(79, 70, 229, 0.25);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-appstore:hover {
+            transform: translateY(-2px);
+            border-color: #A5B4FC;
+            box-shadow: 0 12px 28px rgba(79, 70, 229, 0.38);
+        }
+
+        .btn-appstore-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            line-height: 1.15;
+        }
+
+        .btn-appstore-top {
+            font-size: 11px;
+            font-weight: 500;
+            color: #D1D5DB;
+            letter-spacing: 0.2px;
+        }
+
+        .btn-appstore-bottom {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            color: #FFFFFF;
         }
 
         .badges {
@@ -334,11 +385,58 @@
             color: #F472B6 !important;
         }
 
+        .pledge-card {
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.12) 0%, rgba(16, 185, 129, 0.08) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: center;
+            margin-bottom: 60px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .pledge-badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            color: #A5B4FC;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .pledge-card h2 {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #C7D2FE 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pledge-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 680px;
+            margin: 0 auto 12px;
+        }
+
+        .pledge-card p:last-child {
+            margin-bottom: 0;
+        }
+
         @media (max-width: 600px) {
             h1 { font-size: 32px; }
             .subtitle { font-size: 16px; }
             .code-text { font-size: 26px; letter-spacing: 4px; }
             .screenshot-card { flex: 0 0 200px; }
+            .pledge-card { padding: 26px 20px; }
+            .pledge-card h2 { font-size: 22px; }
         }
     </style>
 </head>
@@ -360,46 +458,48 @@
         </div>
         
         <div style="margin-bottom: 16px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-            <a id="viewWebBtn" href="web/" class="btn-primary" style="background: linear-gradient(135deg, #10B981, #059669); box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);">🌐 View Live Trip in Browser</a>
-            <a id="openAppBtn" href="#" class="btn-primary">📲 Open in iOS App</a>
-            <button id="copyCodeBtn" class="btn-secondary" onclick="copyTripCode()">📋 Copy Code</button>
+            <a id="openAppBtn" href="#" class="btn-primary" style="margin-right: 0;">📲 Open in Roamabout</a>
+            <a href="https://apps.apple.com/app/id6812955865" class="btn-secondary" target="_blank" rel="noopener noreferrer"> Download on the App Store</a>
+            <a id="openWebCompanionBtn" href="https://tripexpenses-64d08.web.app/" class="btn-secondary" rel="noopener noreferrer">🌐 Open in Web Companion (Android / Desktop)</a>
+            <button type="button" id="copyCodeBtn" class="btn-secondary">📋 Copy Code</button>
         </div>
         
-        <div id="desktopNotice" style="display: none; margin-top: 16px; margin-bottom: 16px; padding: 18px; background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(129, 140, 248, 0.4); border-radius: 12px; text-align: center;">
-            <p style="font-size: 15px; font-weight: 700; color: #FFFFFF; margin-bottom: 6px;">🌐 Cross-Platform Web Companion</p>
-            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Using <strong>Android</strong>, <strong>Mac</strong>, or <strong>Windows</strong>? Tap the green <strong>View Live Trip in Browser</strong> button above to view balances, itemised expenses, and debts right in your browser!</p>
-            <p style="font-size: 13px; color: #A5B4FC; margin-bottom: 12px;">Or scan this QR code with an iPhone camera to open directly in the app:</p>
-            <div style="display: inline-block; padding: 10px; background: #FFFFFF; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.4);">
-                <img id="desktopQrImg" src="" alt="Scan QR Code" style="width: 140px; height: 140px; display: block;">
-            </div>
-            <p style="font-size: 12px; color: #A5B4FC; margin-top: 10px;">Trip Code: <strong id="desktopCodeDisplay" style="color: #FFF; font-family: monospace; letter-spacing: 2px;"></strong></p>
-        </div>
-
-        <div style="font-size: 13px; color: var(--text-muted); max-width: 520px; margin: 0 auto; line-height: 1.5; padding: 12px; background: rgba(31, 41, 55, 0.6); border-radius: 10px; border: 1px solid var(--border);">
-            <p><strong>Already have the app?</strong> Tap the purple <strong>Open in Roamabout</strong> button above.</p>
-            <p style="margin-top: 6px;"><strong>First time joining?</strong> Install the app via your host's TestFlight invite or App Store, then tap this link again to automatically join and claim your profile!</p>
+        <div style="font-size: 13px; color: var(--text-muted); max-width: 540px; margin: 0 auto; line-height: 1.5; padding: 12px; background: rgba(31, 41, 55, 0.6); border-radius: 10px; border: 1px solid var(--border);">
+            <p><strong>On iPhone or iPad?</strong> Tap <strong>Open in Roamabout</strong> (or <strong>Download on the App Store</strong> first if you don't have the app yet).</p>
+            <p style="margin-top: 6px;"><strong>On Android or Desktop?</strong> Tap <strong>Open in Web Companion</strong> to view live balances and add expenses in your browser!</p>
         </div>
     </div>
 
     <div class="hero">
         <img src="app-icon.png" alt="Roamabout Icon" class="app-icon">
         <h1>Roamabout</h1>
-        <p class="subtitle">The modern, offline-first group travel budget & bill splitting app for iOS.</p>
+        <p class="subtitle">The modern, offline-first group travel budget, local discovery &amp; bill splitting app for iOS.</p>
+
+        <div class="hero-cta-row">
+            <a href="https://apps.apple.com/app/id6812955865" class="btn-appstore" target="_blank" rel="noopener noreferrer" aria-label="Download Roamabout on the App Store">
+                <svg width="26" height="26" viewBox="0 0 170 170" fill="currentColor" aria-hidden="true"><path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.7-3.07-7.69-7.85-11.98-14.34-6.3-9.52-11.16-20.2-14.58-32.06-3.42-11.85-5.13-22.95-5.13-33.29 0-14.42 3.65-26.65 10.96-36.68 7.3-10.03 16.7-15.17 28.19-15.42 5.02 0 10.55 1.34 16.59 4.02 6.04 2.68 9.97 4.07 11.8 4.17 1.57 0 5.65-1.45 12.24-4.36 6.59-2.9 12.33-4.18 17.23-3.83 13.06.87 23.47 5.79 31.23 14.76-11.22 6.83-16.66 16.32-16.32 28.47.34 9.54 4.04 17.48 11.11 23.83 7.07 6.35 15.53 10.01 25.38 10.98-2.22 6.53-4.8 12.87-7.75 19.03zm-28.79-112.5c0 7.03-2.67 13.68-8.01 19.95-6.52 7.57-14.38 11.89-23.57 11.45-.11-1.34-.17-2.6-.17-3.79 0-6.81 2.82-13.78 8.46-20.91 5.64-7.14 13.23-11.23 22.77-12.27.34 1.8.52 3.65.52 5.57z"/></svg>
+                <span class="btn-appstore-text">
+                    <span class="btn-appstore-top">Download on the</span>
+                    <span class="btn-appstore-bottom">App Store</span>
+                </span>
+            </a>
+            <a href="https://tripexpenses-64d08.web.app/" class="btn-secondary" style="margin-bottom: 0; padding: 13px 22px; border-radius: 14px;" rel="noopener noreferrer">🌐 Web Companion (Android &amp; PC)</a>
+        </div>
         
         <div class="badges">
             <span class="badge-pill">✈️ Offline-First Architecture</span>
-            <span class="badge-pill">📷 AI & On-Device OCR</span>
-            <span class="badge-pill">🌐 Foreign Bill Translation</span>
-            <span class="badge-pill">🛂 Visa & Health Alerts</span>
-            <span class="badge-pill">🧮 Smart Debt Minimisation</span>
-            <span class="badge-pill">🔒 Biometric Travel Vault</span>
+            <span class="badge-pill">🪙 Multi-Currency Cash Kitty</span>
+            <span class="badge-pill">🍜 Country-Native Local Explore</span>
+            <span class="badge-pill">🛫 Flight Delay Claim Bridge</span>
+            <span class="badge-pill">⚡ 1-Tap Quick Splits</span>
+            <span class="badge-pill">📷 Batch AI &amp; On-Device OCR</span>
+            <span class="badge-pill">🌐 Menu &amp; Bill Translation</span>
+            <span class="badge-pill">📥 1-Tap Splitwise Import</span>
+            <span class="badge-pill">🚫 100% Ad-Free Guarantee</span>
+            <span class="badge-pill">🛡️ Class A Biometric Vault</span>
             <span class="badge-pill">👨‍👩‍👧‍👦 Family Headcount Splits</span>
-            <span class="badge-pill">🧳 Shared Packing & Itinerary</span>
-            <span class="badge-pill">📑 Calendar & PDF/Excel Export</span>
-            <span class="badge-pill">🗺️ 11 Global Destination Guides</span>
-            <span class="badge-pill">🍏 Sign in with Apple</span>
-            <span class="badge-pill">💳 Joint Card Support</span>
-            <span class="badge-pill">📱 iOS 18 Widgets & Siri</span>
+            <span class="badge-pill">🗺️ 3D Passport &amp; Travel Map</span>
+            <span class="badge-pill">💳 Apple Pay Tap-to-Log</span>
             <span class="badge-pill badge-wrapped">✨ Viral Trip Wrapped Stories</span>
         </div>
     </div>
@@ -415,7 +515,7 @@
                     <img src="screenshots/dashboard.png?v=3" alt="Roamabout Trips Dashboard">
                 </div>
                 <div class="screenshot-caption">📱 Trips Dashboard</div>
-                <div class="screenshot-sub">Live countdowns & status</div>
+                <div class="screenshot-sub">Live countdowns &amp; status</div>
             </div>
             <div class="screenshot-card">
                 <div class="screenshot-img-wrap">
@@ -436,14 +536,14 @@
                     <img src="screenshots/balances.png?v=3" alt="Balances and Settle Up">
                 </div>
                 <div class="screenshot-caption">🤝 1-Tap Settle Up</div>
-                <div class="screenshot-sub">PayID & Apple Cash handoff</div>
+                <div class="screenshot-sub">PayID &amp; Apple Cash handoff</div>
             </div>
             <div class="screenshot-card">
                 <div class="screenshot-img-wrap">
                     <img src="screenshots/analytics.png?v=3" alt="Daily Burn Rate Analytics">
                 </div>
                 <div class="screenshot-caption">📊 Spending Analytics</div>
-                <div class="screenshot-sub">Daily pace & budget gauges</div>
+                <div class="screenshot-sub">Daily pace &amp; budget gauges</div>
             </div>
             <div class="screenshot-card card-highlight">
                 <div class="screenshot-img-wrap">
@@ -457,14 +557,32 @@
 
     <div class="grid">
         <div class="feature-card">
+            <span class="feature-icon">🪙</span>
+            <h3>Shared Group Cash Kitty</h3>
+            <p>Pool physical cash in any currency (JPY, EUR, THB, and 160+ more) for street food, night markets, and cash-only spots. Fund equally, log a 1-person ATM withdrawal, or enter custom amounts — Roamabout locks your blended exchange rate with zero FX drift, rolls leftover cash into your next country's currency, and handles checkout shortfalls automatically.</p>
+        </div>
+
+        <div class="feature-card">
+            <span class="feature-icon">🛫</span>
+            <h3>Flight Delay &amp; Compensation Bridge</h3>
+            <p>Every itinerary flight card displays your statutory passenger rights offline — UK261 (up to £520/pp), EU261 (up to €600/pp), Canada APPR (up to $1,000 CAD), US DOT, or Travel Insurance — without duplicating Apple Wallet gate alerts. Pre-fill a claim in 1 tap for free, or let Roamabout Pro verify post-landing delays to auto-draft claims and attach meal, taxi, and hotel receipts.</p>
+        </div>
+
+        <div class="feature-card">
+            <span class="feature-icon">⚡</span>
+            <h3>1-Tap Quick Splits &amp; Splitwise Import</h3>
+            <p>Splitting a 1-off dinner or drinks without setting up a full trip? Jump straight into Quick Split and let settled bills auto-archive. Moving from Splitwise? Import your exported CSV in seconds with all currencies and past shares preserved.</p>
+        </div>
+
+        <div class="feature-card">
             <span class="feature-icon">📷</span>
-            <h3>Dual-Engine Scanner & Foreign Bill Translation</h3>
-            <p>Snap a bill with your camera or Action Button. On-device Apple Vision and Neural Engine OCR parse line items instantly offline. Dining overseas in Japan, Bali, Thailand, or Europe? Optional Cloud AI auto-translates foreign dishes (Kanji, Thai, French, etc.) directly into your device's language alongside original dish names for effortless itemised splitting.</p>
+            <h3>Batch Receipt Scanner &amp; Menu Translation</h3>
+            <p>Snap single bills or batch-import up to 50 receipts at once. Choose 100% offline Apple Vision OCR, or enhance with private Cloud AI to translate foreign dishes (Kanji, Thai, French, etc.) into your language alongside original names—plus a live Menu &amp; Sign Translator.</p>
         </div>
 
         <div class="feature-card">
             <span class="feature-icon">🛂</span>
-            <h3>Bilateral Visa & Travel Health Alerts</h3>
+            <h3>Bilateral Visa &amp; Travel Health Alerts</h3>
             <p>Travel with confidence with bilateral visa requirements tailored to your citizenship, official WHO and CDC vaccine guidance, safe tap water drinking alerts, local emergency dispatch numbers, and power plug pinout/voltage guides.</p>
         </div>
 
@@ -476,8 +594,8 @@
 
         <div class="feature-card">
             <span class="feature-icon">🔒</span>
-            <h3>Biometric Travel Vault</h3>
-            <p>Store encrypted passports, travel visas, boarding passes, and bookings behind Face ID or Touch ID. Includes smart 6-month expiry reminders and full offline access.</p>
+            <h3>Hardware-Secured Travel Vault</h3>
+            <p>Store passports, visas, national IDs, and boarding passes protected by Apple Class A Data Protection and AES-256-GCM encryption behind Face ID. Decryption keys are purged from RAM the instant your screen sleeps.</p>
         </div>
 
         <div class="feature-card">
@@ -488,20 +606,20 @@
 
         <div class="feature-card">
             <span class="feature-icon">🧳</span>
-            <h3>Shared Packing & Itineraries</h3>
+            <h3>Shared Packing &amp; Itineraries</h3>
             <p>Coordinate day-by-day group activity schedules with time slots and notes. Build collaborative packing checklists with assigned travellers so nobody forgets passports, first aid, or power adapters.</p>
         </div>
 
         <div class="feature-card">
             <span class="feature-icon">📑</span>
-            <h3>Calendar Sync & PDF/Excel Export</h3>
-            <p>Export your day-by-day itinerary directly to Apple Calendar or import bookings via .ics. Export itemised expense reports as clean PDFs or download raw CSV data for Excel and accounting.</p>
+            <h3>Calendar Sync &amp; PDF/Excel Export</h3>
+            <p>Export your day-by-day itinerary directly to Apple Calendar or import bookings via .ics and .pkpass. Export itemised expense reports as clean PDFs or download raw CSV data for Excel and accounting.</p>
         </div>
 
         <div class="feature-card">
             <span class="feature-icon">🗺️</span>
-            <h3>Curated Itineraries & Smart Slots</h3>
-            <p>Explore verified attractions, opening days, and operating hours across 11 global destinations (Tokyo, Singapore, Bali, Paris, and more) with proximity detection.</p>
+            <h3>3D Passport &amp; Country-Native Explore</h3>
+            <p>Pin visited cities on an interactive 3D Apple Map with Great-Circle flight arcs, dress 40 regional animal mascots for local weather, and discover nearby Top-3 dishes verified via Tabelog, Naver, OpenRice, Wongnai, Zomato, Broadsheet &amp; Michelin.</p>
         </div>
 
         <div class="feature-card">
@@ -513,38 +631,45 @@
         <div class="feature-card">
             <span class="feature-icon">🍏</span>
             <h3>Seamless Multi-Device Sync</h3>
-            <p>Sign in with Apple to securely synchronise your trips, receipts, and vaults across your iPhone and iPad with end-to-end encryption and zero passwords.</p>
+            <p>Sign in with Apple to securely synchronise your trips and expenses across your iPhone, iPad, and Web Companion with zero passwords.</p>
         </div>
 
         <div class="feature-card">
             <span class="feature-icon">💳</span>
-            <h3>Couples & Joint Cards</h3>
+            <h3>Couples &amp; Joint Cards</h3>
             <p>Share a bank account or joint credit card without generating false internal debts between partners while fairly splitting the rest.</p>
         </div>
 
         <div class="feature-card">
             <span class="feature-icon">📊</span>
             <h3>Daily Burn Rate Gauge</h3>
-            <p>Monitor your pace against your trip budget in real time with interactive charts and glanceable Home & Lock Screen widgets.</p>
+            <p>Monitor your pace against your trip budget in real time with interactive charts and glanceable Home &amp; Lock Screen widgets.</p>
         </div>
 
         <div class="feature-card">
             <span class="feature-icon">🤝</span>
-            <h3>1-Tap Settlement Handoff</h3>
-            <p>Settle debts instantly via Apple Cash in iMessage with pre-filled amounts, Australian PayID with auto-expiring clipboards, or PayPal & Revolut.</p>
+            <h3>Global &amp; Country-Native Settlements</h3>
+            <p>Settle in any currency via Wise, PayPal.me, Revolut, Venmo, Monzo.me, Apple Cash, India UPI 1-tap deep links, PayID, Zelle, PayNow, Interac, or IBAN/SEPA with auto-expiring clipboards.</p>
         </div>
 
         <div class="feature-card">
             <span class="feature-icon">✨</span>
             <h3>Trip Wrapped (Story Cards)</h3>
-            <p>Celebrate your vacation with viral Spotify-Wrapped style shareable story cards. Awards fun titles (The Foodie, The ATM) with privacy initials for Instagram & TikTok.</p>
+            <p>Celebrate your vacation with viral Spotify-Wrapped style shareable story cards. Awards fun titles (The Foodie, The ATM) with privacy initials for Instagram &amp; TikTok.</p>
         </div>
 
         <div class="feature-card">
             <span class="feature-icon">👑</span>
-            <h3>Only Host Pays</h3>
-            <p>Only the trip organiser needs a VIP subscription. All invited friends, family, and travel buddies join and split 100% free.</p>
+            <h3>Only Host Pays (Roamabout Pro)</h3>
+            <p>Only the trip organiser needs a Roamabout Pro pass ($3.99 Single-Trip or $19.99/year). All invited friends, family, and travel buddies join and split 100% free.</p>
         </div>
+    </div>
+ 
+    <div class="pledge-card">
+        <div class="pledge-badge">✨ Our Independent Pledge</div>
+        <h2>100% Ad-Free. Privacy-First. Built for Travelers.</h2>
+        <p>Unlike other expense apps, Roamabout will not sell your personal financial data to advertisers, track your spending habits, or clutter your trips with annoying banner ads.</p>
+        <p>Roamabout is proudly independent, built with love, and sustained directly by our community through <strong>Roamabout Pro</strong>. When you upgrade, you're not just unlocking Cloud AI receipt &amp; menu translation, post-landing flight delay auto-drafts, and unlimited encrypted Vault storage — you're keeping Roamabout clean, fast, and ad-free for everyone.</p>
     </div>
 
     <div class="footer">
@@ -557,140 +682,9 @@
             <span>•</span>
             <a href="terms.html">Terms of Use</a>
         </div>
-        <p>© 2026 JLam Solutions. Designed for effortless group travel.</p>
+        <p>© 2026 JLam Solutions (ABN: 55 450 695 789). Designed for effortless group travel.</p>
     </div>
 </div>
-
-<script>
-    (function() {
-        function getQueryParam(param) {
-            try {
-                var urlParams = new URLSearchParams(window.location.search);
-                return urlParams.get(param);
-            } catch (e) {
-                return null;
-            }
-        }
-
-        var rawCode = getQueryParam('code') || getQueryParam('join') || getQueryParam('c');
-        var rawMember = getQueryParam('member') || getQueryParam('name') || getQueryParam('user');
-        
-        // Also check path, e.g. /join/ABC123
-        if (!rawCode) {
-            var pathParts = window.location.pathname.split('/');
-            var joinIndex = pathParts.indexOf('join');
-            if (joinIndex !== -1 && pathParts[joinIndex + 1]) {
-                rawCode = pathParts[joinIndex + 1];
-            }
-        }
-
-        if (!rawCode) return;
-
-        var cleanCode = rawCode.trim().toUpperCase().replace(/[^A-Z0-9]/g, '').substring(0, 32);
-        if (cleanCode.length === 0) return;
-
-        var inviteCard = document.getElementById('inviteCard');
-        var inviteGreeting = document.getElementById('inviteGreeting');
-        var inviteSubtext = document.getElementById('inviteSubtext');
-        var memberClaimBadge = document.getElementById('memberClaimBadge');
-        var memberNameDisplay = document.getElementById('memberNameDisplay');
-        var tripCodeDisplay = document.getElementById('tripCodeDisplay');
-        var openAppBtn = document.getElementById('openAppBtn');
-
-        var deepLink = "roamabout://join?code=" + encodeURIComponent(cleanCode);
-
-        if (rawMember && rawMember.trim().length > 0) {
-            var cleanMember = rawMember.trim();
-            deepLink += "&member=" + encodeURIComponent(cleanMember);
-
-            if (inviteGreeting) {
-                inviteGreeting.textContent = "👋 Hi " + cleanMember + ", You're Invited!";
-            }
-            if (inviteSubtext) {
-                inviteSubtext.textContent = "You've been invited to join this trip on Roamabout.";
-            }
-            if (memberClaimBadge && memberNameDisplay) {
-                memberNameDisplay.textContent = cleanMember;
-                memberClaimBadge.style.display = "inline-flex";
-            }
-        }
-
-        var isRealIOS = (/iPhone|iPod/.test(navigator.userAgent) || 
-                        (/iPad/.test(navigator.userAgent) && !/Macintosh/.test(navigator.userAgent)) || 
-                        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1 && !/Macintosh/.test(navigator.userAgent))) && 
-                        !window.MSStream;
-
-        if (tripCodeDisplay) {
-            tripCodeDisplay.textContent = cleanCode;
-        }
-
-        var viewWebBtn = document.getElementById('viewWebBtn');
-        var webUrl = 'web/?code=' + encodeURIComponent(cleanCode);
-        if (rawMember && rawMember.trim().length > 0) {
-            webUrl += '&member=' + encodeURIComponent(rawMember.trim());
-        }
-        if (viewWebBtn) {
-            viewWebBtn.href = webUrl;
-        }
-
-        var desktopNotice = document.getElementById('desktopNotice');
-        var desktopQrImg = document.getElementById('desktopQrImg');
-        var desktopCodeDisplay = document.getElementById('desktopCodeDisplay');
-
-        if (desktopCodeDisplay) {
-            desktopCodeDisplay.textContent = cleanCode;
-        }
-        if (desktopQrImg) {
-            desktopQrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=4&data=" + encodeURIComponent(window.location.href);
-        }
-
-        if (openAppBtn) {
-            if (isRealIOS) {
-                openAppBtn.href = deepLink;
-                // Auto-redirect ONLY on mobile iOS devices
-                setTimeout(function() {
-                    window.location.href = deepLink;
-                }, 400);
-            } else {
-                // On Mac / PC / Desktop, do NOT navigate to custom scheme which crashes Safari
-                openAppBtn.href = "#desktopNotice";
-                if (desktopNotice) {
-                    desktopNotice.style.display = 'block';
-                }
-                openAppBtn.onclick = function(e) {
-                    e.preventDefault();
-                    if (desktopNotice) {
-                        desktopNotice.style.display = 'block';
-                        desktopNotice.scrollIntoView({ behavior: 'smooth' });
-                    }
-                };
-            }
-        }
-
-        if (inviteCard) {
-            inviteCard.style.display = 'block';
-        }
-
-        window.copyTripCode = function() {
-            var btn = document.getElementById('copyCodeBtn');
-            navigator.clipboard.writeText(cleanCode).then(function() {
-                if (btn) {
-                    var original = btn.textContent;
-                    btn.textContent = '✅ Copied!';
-                    btn.style.borderColor = '#10B981';
-                    setTimeout(function() {
-                        btn.textContent = original;
-                        btn.style.borderColor = 'var(--border)';
-                    }, 2000);
-                }
-            }).catch(function() {
-                if (btn) {
-                    btn.textContent = 'Code: ' + cleanCode;
-                }
-            });
-        };
-    })();
-</script>
 
 </body>
 </html>

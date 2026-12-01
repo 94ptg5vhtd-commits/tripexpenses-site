@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <meta http-equiv="Pragma" content="no-cache">
-    <meta http-equiv="Expires" content="0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';">
     <title>Support & FAQ - Roamabout</title>
     <link rel="icon" type="image/png" href="app-icon.png">
     <style>
@@ -140,6 +139,34 @@
             line-height: 1.6;
         }
 
+        .faq-item ul {
+            margin-top: 10px;
+            padding-left: 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .faq-item li {
+            margin-bottom: 8px;
+        }
+
+        .faq-item li:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-item strong {
+            color: #F3F4F6;
+        }
+
+        .faq-item code {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-size: 12.5px;
+            color: #C7D2FE;
+        }
+
         a {
             color: #818CF8;
             text-decoration: none;
@@ -183,6 +210,14 @@
         </div>
     </div>
 
+    <div class="contact-card">
+        <h2>Need Assistance with Roamabout?</h2>
+        <p>Whether you have a feature suggestion, bug report, or billing question, our team at JLam Solutions is ready to assist you.</p>
+        <a href="mailto:support@jlamsolutions.com.au?subject=Roamabout%20Support%20Request" class="contact-btn">Email Support Team</a>
+        <p style="font-size: 13px; margin-top: 12px; margin-bottom: 4px; color: #E0E7FF;">support@jlamsolutions.com.au</p>
+        <p style="font-size: 12px; margin-top: 4px; margin-bottom: 0; color: #6B7280;">Typical response time: Under 24 hours</p>
+    </div>
+
     <div class="faq-section">
         <h2>Frequently Asked Questions</h2>
 
@@ -192,22 +227,79 @@
         </div>
 
         <div class="faq-item">
-            <h3>📷 How does the Dual-Engine Receipt Scanner & Foreign Translation work?</h3>
-            <p>Roamabout features a powerful dual-engine scanning architecture:
-            <br><br>
-            • <strong>Unlimited On-Device OCR</strong>: Powered by Apple VisionKit and the Apple Neural Engine, receipts are scanned 100% offline and privately on your iPhone in under a second with zero typing required.
-            <br><br>
-            • <strong>Cloud AI & Foreign Bill Translation</strong>: Dining abroad in Japan, Bali, Thailand, France, or Italy? Toggle on Cloud AI to read complex or non-Latin scripts (Kanji, Thai, Cyrillic, Bahasa, French). Roamabout extracts itemised line items and automatically translates dish and drink names directly into your device's language right alongside the original names. Your travel crew can see exactly who ordered what and split items with 1 tap, while keeping the original foreign names for easy cross-checking with restaurant staff!</p>
+            <h3>🪙 How does the Shared Group Cash Kitty (Petty Cash Pot) work?</h3>
+            <p>Pooling physical cash for street food, night markets, small taxis, or temple entries? Your trip stays completely clutter-free until you tap <strong>Start a Cash Kitty</strong> on the <strong>Balances</strong> tab (included free on all trips):</p>
+            <ul>
+                <li><strong>3 Flexible Ways to Fund &amp; Top Up:</strong> Pool equal cash from everyone, credit <strong>1 person's ATM withdrawal</strong> (including ATM fees) into the shared pot, or enter custom amounts per traveler. Funding transfers never double-count against your trip spending budget.</li>
+                <li><strong>Locked Blended FX &amp; Multi-City Sharing:</strong> Roamabout locks a weighted blended exchange rate from your cash top-ups so market swings never warp past balances. Multi-stop trips using the same currency (e.g., Paris and Rome in <code>EUR</code>) automatically share one unified pot.</li>
+                <li><strong>Spend &amp; Auto-Overflow at Checkout:</strong> When logging an expense, select <strong>🪙 [Currency] Kitty</strong> under <strong>Paid By</strong>. If a bill exceeds the physical cash left in the pouch, Roamabout automatically drains the remaining kitty cash and lets you assign the exact shortfall to whoever tapped their personal card—all in one receipt.</li>
+                <li><strong>Cross-Border FX Rollover &amp; End-of-Trip Close-Out:</strong> Crossing into a new country? Convert leftover cash at the exchange booth into your next currency pot (e.g., <code>GBP ➔ EUR</code>) while preserving every original funder's share, hand the physical pouch to another custodian anytime, or settle leftover cash cleanly when heading home.</li>
+            </ul>
         </div>
 
         <div class="faq-item">
-            <h3>🛂 What is Destination & Travel Health Intelligence?</h3>
+            <h3>🛫 How does the Flight Delay &amp; Compensation Claim Bridge work?</h3>
+            <p>When you add a flight with origin and destination airport codes to your <strong>Itinerary</strong> (manually, via Apple Wallet <code>.pkpass</code> boarding pass, or booking PDF), Roamabout's offline aviation engine calculates great-circle distance and directional carrier rules on-device to show your statutory protection badge—<strong>UK261</strong> (up to £520/pp), <strong>EU261</strong> (up to €600/pp), <strong>Canada APPR</strong> (up to $1,000 CAD/pp), <strong>US DOT</strong>, or <strong>Travel Insurance</strong>—without duplicating noisy pre-flight gate or terminal alerts already handled by Apple Wallet:</p>
+            <ul>
+                <li><strong>Free 1-Tap Pre-Filled Claims (All Users):</strong> Delayed or cancelled? Tap <strong>Delayed?</strong> on any itinerary flight card to open a pre-filled claim in the Disruption Vault with your flight number, route distance tier, legal regime, booking reference, and statutory compensation estimate ready offline.</li>
+                <li><strong>Post-Landing Auto-Draft Verification (Roamabout Pro &amp; Pro-Hosted Trips):</strong> Roughly 3 hours after scheduled landing, Roamabout performs a single privacy-safe arrival check (transmitting only the public flight number and date—never passenger names or passport details). If the flight arrived <strong>3+ hours late</strong> or was cancelled, Roamabout automatically prepares an <strong>Auto-Draft</strong> claim banner on your flight card for review.</li>
+                <li><strong>Split-Origin Squads &amp; Duty-of-Care Receipt Matching:</strong> Flying from different cities than the rest of your group? Toggle <strong>Who was on this flight?</strong> passenger chips in 1 tap. Roamabout also detects meals, refreshments, hotel stays, and airport transfers logged during the delay window so you can tap <strong>+ Attach</strong> and generate a formal airline or insurance claim letter in seconds.</li>
+            </ul>
+        </div>
+
+        <div class="faq-item">
+            <h3>📷 How does the Camera Receipt Scanner &amp; Menu Translator privacy work?</h3>
+            <p>Tap the camera icon when logging an expense (or use the Menu &amp; Sign Translator in the Currency Converter) to scan paper bills, menus, or signs. Roamabout uses a tiered privacy architecture:</p>
+            <ul>
+                <li><strong>On-Device Apple Vision (Free &amp; Unlimited for Receipts):</strong> Runs 100% offline with complete privacy and zero cellular roaming data usage. It quickly reads totals, dates, and merchant names to minimize repetitive manual typing.</li>
+                <li><strong>Financial Receipts — Private Cloud AI Tier (Zero Model Training):</strong> When you scan or enhance a financial receipt in Add/Edit Expense, it is always routed through our paid, private Google Cloud Gemini endpoint over encrypted TLS 1.3—processed ephemerally in memory, immediately discarded, and <strong>never used to train AI models</strong>.</li>
+                <li><strong>Menu &amp; Sign Translator — Standard Cloud AI Tier with Private Fallback:</strong> Non-sensitive public menu boards and street signs are routed through Google Gemini's standard tier first (where public menu/sign photos may be used by Google to improve AI models) with automatic fallback to our paid private endpoint if rate-limited.</li>
+            </ul>
+        </div>
+
+        <div class="faq-item">
+            <h3>🧾 Can I scan or import multiple receipts in one sitting?</h3>
+            <p>Yes! Whether you have a stack of paper receipts on your hotel desk or screenshots in your camera roll, you can batch-log them in one sitting without interference to single-receipt scanning:</p>
+            <ul>
+                <li><strong>From the Camera (<code>Scan</code>):</strong> In Manual Camera mode, snap a receipt and tap <strong>+ Scan Next</strong> to queue as many receipts as you need before tapping <strong>Use N Photos</strong>. In Auto Scanner mode, scan multiple pages in one session and Roamabout automatically deduplicates accidental double-captures.</li>
+                <li><strong>From Your Photo Album (<code>Photos</code>):</strong> Select up to <strong>50 receipt photos</strong> at once. Roamabout uses a background 2-ahead prefetch queue so each receipt opens instantaneously while keeping memory flat.</li>
+                <li><strong>Per-Receipt Mode Control:</strong> As you step through <strong>Receipt 1 of N</strong>, you can switch between <strong>⚡ Quick Total</strong>, <strong>🧾 Itemised Split</strong> (local OCR), and <strong>✨ Enhance with AI</strong> (Cloud AI translation &amp; dish extraction) on a receipt-by-receipt basis, then tap <strong>Save &amp; Next</strong>.</li>
+            </ul>
+        </div>
+
+        <div class="faq-item">
+            <h3>⚡ Can I split a casual 1-off dinner or bill without creating a full trip?</h3>
+            <p>Yes! You don't need to set up a multi-day trip just for a casual dinner, drinks, or dessert with friends. Use <strong>Quick Split</strong> from the Home Screen (or the <strong>+</strong> menu) to scan or enter a bill and pick or type your friends' names inline. It defaults to your iPhone's home currency (with 1-tap currency switching if you're splitting a 1-off bill while travelling abroad), remembers your group if you grab dessert shortly after, and automatically tucks into your <strong>Completed &amp; Archived</strong> history as soon as everyone settles up.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>📥 Can I import my past trips and groups from Splitwise?</h3>
+            <p>Yes! Roamabout includes a built-in Splitwise CSV Importer. In Splitwise, export your group or personal expenses as a CSV file, then in Roamabout tap <strong>+ ➔ Import Splitwise CSV</strong>. The app will automatically parse your trip title, participants, multi-currency expenses, and past settlements into a clean offline trip in seconds.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>🚫 Is Roamabout really 100% ad-free?</h3>
+            <p>Yes, completely. Roamabout will not sell your personal financial data to advertisers, track your spending habits, or clutter your trips with annoying banner ads and countdown timers. Roamabout is proudly independent and funded directly by travelers through Roamabout Pro. Even free users enjoy an ad-free, private experience.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>🛂 What is Destination &amp; Travel Health Intelligence?</h3>
             <p>Roamabout equips you with essential travel intelligence tailored to your home citizenship and destination: bilateral visa entry requirements, official WHO and CDC vaccine guidelines, safe tap water drinkability status, local emergency service dispatch numbers, and power plug pinouts/voltage charts so you always pack the right adapter.</p>
         </div>
 
         <div class="faq-item">
+            <h3>🗺️ What is the Roamabout Passport and interactive travel map?</h3>
+            <p>The Roamabout Passport is your personal travel scrapbook. As you log trips around the world, you collect adventure passport stamps, pin visited cities on a real 3D Apple Map with live GPS centering, trace your international flight paths with Great-Circle arcs, and customize your travel companion animal mascots with cultural outfits (like the Japanese Yukata, French Beret, or Australian Akubra).</p>
+        </div>
+
+        <div class="faq-item">
             <h3>🧮 How does Smart Debt Simplification work?</h3>
-            <p>Instead of everyone paying everyone else in an endless web of transactions, Roamabout's settlement engine uses an optimal graph simplification algorithm. It calculates the minimum number of payments required to square away all balances across your group—converting debts in 160+ world currencies at live exchange rates.</p>
+            <p>Instead of everyone paying everyone else in an endless web of transactions, Roamabout's settlement engine uses an optimal graph simplification algorithm. It calculates the minimum number of payments required to square away all balances across your group—converting debts in 160+ world currencies at live or cached exchange rates.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>💱 How does currency conversion work when I'm offline with no cell service?</h3>
+            <p>Roamabout caches the latest official foreign exchange rates locally on your device before your flight. When you log spending abroad with no roaming data, Roamabout converts to your home currency using the cached rate. As soon as you reconnect to Wi-Fi or cellular data, rates refresh automatically in the background.</p>
         </div>
 
         <div class="faq-item">
@@ -216,13 +308,13 @@
         </div>
 
         <div class="faq-item">
-            <h3>🤝 How do I settle debts with friends?</h3>
-            <p>In the Balances tab, tap "Settle Up" on any friend to trigger native 1-tap handoffs: Apple Cash via iMessage with amount pre-filled, Australian PayID / Osko with auto-expiring clipboard copying, or direct deep links to PayPal.me and Revolut.</p>
+            <h3>👨‍👩‍👧‍👦 How do Family Headcount splits work during big gatherings?</h3>
+            <p>During large multi-family vacations and family reunions, not everyone wants or needs to download an app (e.g. kids, teenagers, grandparents). Roamabout lets one designated person act and pay on behalf of their entire household. By setting a headcount weight (e.g. 4 people), big shared expenses like holiday houses, catering, and transport are calculated proportionally, and the family rep settles on behalf of their whole family in a single payment.</p>
         </div>
 
         <div class="faq-item">
-            <h3>👨‍👩‍👧‍👦 How do Family Headcount splits work during big gatherings?</h3>
-            <p>During large multi-family vacations and family reunions, not everyone wants or needs to download an app (e.g. kids, teenagers, grandparents). Roamabout lets one designated person act and pay on behalf of their entire household. By setting a headcount weight (e.g. 4 people), big shared expenses like holiday houses, catering, and transport are calculated proportionally, and the family rep settles on behalf of their whole family in a single payment.</p>
+            <h3>🤝 How do I settle debts with friends?</h3>
+            <p>In the Balances tab, tap "Settle Up" on any friend to trigger native 1-tap handoffs: Apple Cash via iMessage with amount pre-filled, Australian PayID / Osko with auto-expiring clipboard copying, or direct deep links to PayPal.me and Revolut.</p>
         </div>
 
         <div class="faq-item">
@@ -237,27 +329,12 @@
 
         <div class="faq-item">
             <h3>🧳 Are packing lists and itineraries shared across devices?</h3>
-            <p>Yes! Activities in the Itinerary and items in the Packing Checklist synchronise automatically across all invited trip members in real time. You can assign packing items to specific travellers or leave them as shared essentials.</p>
+            <p>Yes! Activities in the Itinerary and items in the Packing Checklist synchronize automatically across all invited trip members in real time. You can assign packing items to specific travelers or leave them as shared essentials.</p>
         </div>
 
         <div class="faq-item">
             <h3>📑 Can I sync my itinerary with Apple Calendar and export expenses?</h3>
-            <p>Yes! You can export your trip itinerary into Apple Calendar or any calendar app using standard .ics files so your vacation schedule stays synced with your personal calendar. For finances, you can generate clean PDF summary reports complete with split balances for trip records or expense reimbursements, or export raw CSV data directly into Microsoft Excel and Google Sheets.</p>
-        </div>
-
-        <div class="faq-item">
-            <h3>🌐 Can Android friends view or join our trip?</h3>
-            <p>Yes! Every shared trip includes a web link with a 6-character code. Android or desktop users can open the link in any modern web browser to view real-time balances, itemised expenses, and debt settlement options.</p>
-        </div>
-
-        <div class="faq-item">
-            <h3>👑 How does the "Only Host Pays" VIP Pass subscription work?</h3>
-            <p>Only the trip creator needs a Roamabout VIP Pass subscription ($2.99/month or $19.99/year with a 7-day free trial). All invited friends, family members, and travel companions can join, scan receipts, and log expenses 100% free without ever hitting a paywall.</p>
-        </div>
-
-        <div class="faq-item">
-            <h3>🔒 How does the Travel Vault protect my passports and visas?</h3>
-            <p>Travel Vault uses AES-256 local encryption on your device and requires biometric authentication (Face ID, Touch ID, or your device passcode) to view stored document images and PDFs. Documents are stored safely offline for access during flights and international transit.</p>
+            <p>Yes! You can export your trip itinerary into Apple Calendar or any calendar app using standard <code>.ics</code> files (and import Apple Wallet <code>.pkpass</code> boarding passes or booking PDFs) so your vacation schedule stays synced. For finances, you can generate clean PDF summary reports complete with split balances for trip records or work reimbursements, or export raw CSV data directly into Microsoft Excel and Google Sheets.</p>
         </div>
 
         <div class="faq-item">
@@ -266,17 +343,29 @@
         </div>
 
         <div class="faq-item">
-            <h3>🔄 How do I restore my purchase on a new device?</h3>
-            <p>Open the app, navigate to Settings > VIP Pass, and tap "Restore Purchases". StoreKit 2 will automatically communicate with Apple's App Store and restore your active subscription.</p>
+            <h3>🌐 Can Android friends view or join our trip?</h3>
+            <p>Yes! Every shared trip includes a web link with a 6-character code. Android or desktop users can open the link in any modern web browser to view real-time balances, shared Cash Kitty pots, itemized expenses, and debt settlement options.</p>
         </div>
-    </div>
 
-    <div class="contact-card" style="margin-top: 48px;">
-        <h2>Still Have Questions?</h2>
-        <p>If you didn't find your answer above, or have a bug report or feature suggestion, feel free to get in touch with our team directly.</p>
-        <a href="mailto:support@jlamsolutions.com.au?subject=Roamabout%20Support%20Request" class="contact-btn">Email Support Team</a>
-        <p style="font-size: 13px; margin-top: 12px; margin-bottom: 4px; color: #E0E7FF;">support@jlamsolutions.com.au</p>
-        <p style="font-size: 12px; margin-top: 4px; margin-bottom: 0; color: #9CA3AF;">We review every inquiry and typically respond within 1–3 business days.</p>
+        <div class="faq-item">
+            <h3>👑 How does the "Only Host Pays" Pro subscription work?</h3>
+            <p>Only the trip creator needs a Roamabout Pro pass ($3.99 for a 30-day Single-Trip Pass or $19.99/year). All invited friends, family members, and travel companions on that shared trip can join, sync in real time, use the Group Cash Kitty, scan receipts, and benefit from automated post-landing flight delay detection 100% free without ever hitting a paywall.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>⚡ What is the Fair Use Policy for Cloud AI Receipt &amp; Menu Scanning?</h3>
+            <p>To ensure lightning-fast performance and prevent commercial or automated abuse, Roamabout Pro includes up to <strong>200 Cloud AI scans per calendar month</strong> (and Free users receive a complimentary sample of <strong>3 Cloud AI scans per calendar month</strong>), shared across <strong>AI Receipt Scanning</strong> and the <strong>Menu &amp; Sign Translator</strong>. Your quota resets automatically on the 1st of each month. Financial receipt scans always use our paid, private Google Cloud Gemini endpoint (never used to train AI models) with an unlimited on-device Apple Vision OCR fallback, whereas the <strong>Menu &amp; Sign Translator</strong> strictly requires Cloud AI and routes public menu/sign photos through Google Gemini's standard tier first (where non-sensitive menu/sign images may be used by Google to improve AI models) with automatic private-tier fallback.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>🛡️ Can I use the Travel Vault as my official ID at airports or borders?</h3>
+            <p><strong>No.</strong> Digital document copies stored in Roamabout's Travel Vault are designed strictly for personal reference, organization, and emergency assistance (e.g., providing policy or passport details if your physical wallet is misplaced). They do <strong>not</strong> replace your official physical documents. Airlines and border immigration authorities require physical, original passports, stamped visas, and national IDs. Always carry your original physical travel documents and maintain independent backups.</p>
+        </div>
+
+        <div class="faq-item">
+            <h3>🔄 How do I restore my purchase on a new device?</h3>
+            <p>Open the app, navigate to Settings > Roamabout Pro, and tap "Restore Purchases". StoreKit 2 will automatically communicate with Apple's App Store and restore your active subscription.</p>
+        </div>
     </div>
 
     <div class="footer">
@@ -289,7 +378,7 @@
             <span>•</span>
             <a href="terms.html">Terms of Use</a>
         </div>
-        <p>© 2026 JLam Solutions. All rights reserved.</p>
+        <p>© 2026 JLam Solutions (ABN: 55 450 695 789). All rights reserved.</p>
     </div>
 </div>
 
