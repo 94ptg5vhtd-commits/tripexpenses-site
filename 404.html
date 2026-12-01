@@ -21,7 +21,7 @@
                             !window.MSStream;
 
             if (code) {
-                var dest = isRealIOS ? ('/?code=' + encodeURIComponent(code)) : ('/web/?code=' + encodeURIComponent(code));
+                var dest = '/?code=' + encodeURIComponent(code);
                 if (search && search.length > 1) {
                     dest += '&' + search.substring(1).replace(/^\?/, '');
                 }
@@ -33,7 +33,7 @@
     </script>
     <style>
         body {
-            background-color: #0B0F19;
+            background-color: #080E1C;
             color: #F9FAFB;
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
             display: flex;
@@ -47,10 +47,11 @@
             padding: 32px;
             background: #111827;
             border-radius: 16px;
-            border: 1px solid #374151;
+            border: 1px solid rgba(245, 158, 11, 0.35);
             max-width: 400px;
         }
-        a { color: #818CF8; text-decoration: none; }
+        a { color: #FBBF24; text-decoration: none; }
+        a:hover { color: #FDE68A; text-decoration: underline; }
     </style>
 </head>
 <body>

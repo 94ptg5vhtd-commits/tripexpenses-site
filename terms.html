@@ -3,13 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="apple-itunes-app" content="app-id=6812955865">
     <title>Terms of Use - Roamabout</title>
-    <link rel="icon" type="image/png" href="app-icon.png">
+    <link rel="icon" type="image/png" href="app-icon.png?v=4">
     <style>
         :root {
-            --primary: #4F46E5;
-            --primary-dark: #3730A3;
-            --bg: #0B0F19;
+            --primary: #F59E0B;
+            --primary-dark: #D97706;
+            --primary-glow: rgba(245, 158, 11, 0.32);
+            --bg: #080E1C;
             --surface: #111827;
             --surface-card: #1F2937;
             --text-main: #F9FAFB;
@@ -55,14 +61,17 @@
             width: 72px;
             height: 72px;
             border-radius: 16px;
-            box-shadow: 0 8px 16px rgba(79, 70, 229, 0.3);
+            border: 1px solid rgba(251, 191, 36, 0.25);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 20px var(--primary-glow);
         }
 
         h1 {
             font-size: 32px;
             font-weight: 800;
-            color: #FFFFFF;
             letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FDE68A 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .last-updated {
@@ -97,25 +106,26 @@
         }
 
         .highlight-box {
-            background: rgba(79, 70, 229, 0.1);
-            border: 1px solid rgba(79, 70, 229, 0.3);
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.35);
             border-radius: 12px;
             padding: 20px;
             margin: 20px 0;
         }
 
         .highlight-box p {
-            color: #C7D2FE;
+            color: #FDE68A;
             margin: 0;
             font-size: 14px;
         }
 
         a {
-            color: #818CF8;
+            color: #FBBF24;
             text-decoration: none;
         }
 
         a:hover {
+            color: #FDE68A;
             text-decoration: underline;
         }
 
@@ -132,6 +142,7 @@
             display: flex;
             gap: 20px;
             justify-content: center;
+            flex-wrap: wrap;
             margin-bottom: 12px;
         }
 
@@ -150,10 +161,10 @@
 
 <div class="container">
     <div class="header">
-        <img src="app-icon.png" alt="Roamabout App Icon">
+        <img src="app-icon.png?v=4" alt="Roamabout App Icon">
         <div>
             <h1>Terms of Use (EULA)</h1>
-            <div class="last-updated">Last Updated: September 25, 2026</div>
+            <div class="last-updated">Last Updated: December 1, 2026</div>
         </div>
     </div>
 
@@ -164,39 +175,39 @@
     <h2>1. Acceptance of Terms</h2>
     <p>By downloading, installing, or using Roamabout ("the App"), provided by JLam Solutions (ABN: 55 450 695 789) ("we", "us", or "our"), you agree to be bound by these Terms of Use and the Apple Standard End User License Agreement (EULA).</p>
 
-    <h2>2. Subscriptions & In-App Purchases</h2>
-    <p>Roamabout offers optional VIP Pass auto-renewable subscriptions (Monthly and Annual) providing access to premium features including unlimited AI receipt scanning, expanded Travel Vault storage, and priority multi-device synchronisation.</p>
+    <h2>2. Subscriptions &amp; In-App Purchases</h2>
+    <p>Roamabout offers optional Roamabout Pro passes and auto-renewable subscriptions (30-Day Trip Pass and Annual Pass) providing access to premium features including Cloud AI receipt &amp; menu translation, expanded Travel Vault storage, and unlimited multi-device group trip hosting.</p>
     <ul>
         <li><strong>Payment:</strong> Payment is charged to your Apple ID account at confirmation of purchase.</li>
-        <li><strong>Automatic Renewal:</strong> Subscriptions automatically renew unless auto-renew is turned off at least 24 hours prior to the end of the current billing cycle.</li>
+        <li><strong>Automatic Renewal:</strong> Auto-renewable subscriptions automatically renew unless auto-renew is turned off at least 24 hours prior to the end of the current billing cycle.</li>
         <li><strong>Account Management:</strong> You can manage or cancel subscriptions at any time via your iOS App Store Account Settings after purchase.</li>
         <li><strong>Free Trials:</strong> Any unused portion of a free trial period, if offered, will be forfeited when purchasing a subscription.</li>
     </ul>
 
-    <h2>3. Secure Travel Vault & Document Storage</h2>
+    <h2>3. Secure Travel Vault &amp; Document Storage</h2>
     <p>The Travel Vault feature utilises local AES-256 encryption and Apple biometric authentication (Face ID / Touch ID) to protect sensitive travel documents, passes, and visas stored on your device.</p>
     <ul>
         <li>The Travel Vault is provided as a digital convenience tool. You remain exclusively responsible for carrying original, physical, and government-issued travel documents, passports, and visas as required by airlines and border authorities.</li>
         <li>We cannot guarantee the acceptance of digital document scans by foreign immigration authorities or airline check-in desks.</li>
     </ul>
 
-    <h2>4. Financial Calculations, Estimations & Disclaimers</h2>
+    <h2>4. Financial Calculations, Estimations &amp; Disclaimers</h2>
     <p>Roamabout provides debt simplification algorithms and real-time currency conversions to estimate fair group splits. While we strive for accuracy:</p>
     <ul>
         <li>Exchange rates are provided for convenience from reputable market aggregators and may differ slightly from rates charged by your credit card issuer, bank, or payment provider.</li>
         <li>Roamabout is an informational expense tracking and calculation utility. It does not provide certified financial, accounting, tax, or legal advice.</li>
-        <li>Roamabout is not a bank, money transmitter, or payment processor. Payment handoffs (such as Australian PayID, Apple Cash, Revolut, or PayPal) redirect you to external payment systems where you authorise transactions independently.</li>
+        <li>Roamabout is not a bank, money transmitter, or payment processor. Payment handoffs (such as Australian PayID, Apple Cash, Wise, Venmo, Monzo, Revolut, or PayPal) redirect you to external payment systems where you authorise transactions independently.</li>
     </ul>
 
-    <h2>5. Flight Delay & Disruption Claim Statements</h2>
-    <p>The Flight Delay & Disruption Vault allows users to log disrupted flights and generate disruption claim statements or statutory compensation assessment letters (including regimes such as EU261 / UK261, Canada APPR, US DOT rules, or international travel insurance claims):</p>
+    <h2>5. Flight Delay &amp; Disruption Claim Statements</h2>
+    <p>The Flight Delay &amp; Disruption Vault allows users to log disrupted flights and generate disruption claim statements or statutory compensation assessment letters (including regimes such as EU261 / UK261, Canada APPR, US DOT rules, or international travel insurance claims):</p>
     <ul>
         <li>Any claim statements, estimated statutory compensation amounts, or formal demand letters generated by the App are informational templates provided strictly for personal record-keeping and convenience.</li>
         <li>Roamabout and JLam Solutions do not operate as a law firm, claims management agency, or insurance underwriter, and do not represent you in claims against airlines or insurers.</li>
         <li>Users are exclusively responsible for verifying their claim eligibility under relevant carrier tariffs, aviation regulations, or insurance policy terms, and for submitting claims directly to the responsible airline or insurer.</li>
     </ul>
 
-    <h2>6. Privacy & User Data</h2>
+    <h2>6. Privacy &amp; User Data</h2>
     <p>Your privacy is central to our app design. Please review our full <a href="privacy.html">Privacy Policy</a> to understand how your data is processed, stored on-device, and synchronised.</p>
 
     <h2>7. Limitation of Liability</h2>
@@ -205,17 +216,17 @@
     <h2>8. Governing Law</h2>
     <p>These Terms shall be governed by and construed in accordance with the laws of New South Wales, Australia, without regard to its conflict of law provisions.</p>
 
-    <h2>9. Contact & Support</h2>
+    <h2>9. Contact &amp; Support</h2>
     <p>If you have any questions concerning these Terms, please contact us:</p>
-    <p><strong>Entity:</strong> JLam Solutions</p>
+    <p><strong>Entity:</strong> JLam Solutions (ABN: 55 450 695 789)</p>
     <p><strong>Email:</strong> <a href="mailto:support@jlamsolutions.com.au">support@jlamsolutions.com.au</a></p>
-    <p><strong>Website:</strong> <a href="https://trips.jlamsolutions.com.au/">trips.jlamsolutions.com.au</a></p>
+    <p><strong>Website:</strong> <a href="https://roamabout.jlamsolutions.com.au/">roamabout.jlamsolutions.com.au</a></p>
 
     <div class="footer">
         <div class="nav-links">
             <a href="index.html">Home</a>
             <span>•</span>
-            <a href="support.html">Customer Support & FAQ</a>
+            <a href="support.html">Customer Support &amp; FAQ</a>
             <span>•</span>
             <a href="privacy.html">Privacy Policy</a>
             <span>•</span>
