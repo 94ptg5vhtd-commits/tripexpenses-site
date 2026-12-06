@@ -158,7 +158,7 @@
         <img src="app-icon.png?v=4" alt="Roamabout App Icon">
         <div class="header-title">
             <h1>Privacy Policy</h1>
-            <p>Last Updated: December 1, 2026 • Version 2.3</p>
+            <p>Last Updated: December 7, 2026 • Version 2.3.1</p>
         </div>
     </div>
 
@@ -170,17 +170,17 @@
     <p>Roamabout is designed with an offline-first architecture. The information processed by the app includes:</p>
     <ul>
         <li><strong>Trip & Expense Information:</strong> Expense titles, amounts, foreign currencies, exchange rates, categories, and split ratios that you create. This data is saved locally on your device via SwiftData and synced securely to Cloud Firestore when sharing trips with group members.</li>
-        <li><strong>Receipt Scanning & AI Vision (Guidelines 5.1.1(i) & 5.1.2(i)):</strong> 
+        <li><strong>Receipt Scanning, Cloud AI Menu/Sign Translation &amp; AI Vision (Guidelines 5.1.1(i) &amp; 5.1.2(i)):</strong> 
             <ul>
-                <li><em>Local On-Device Processing:</em> By default, receipt photos scanned using the camera or photo picker are analysed directly on your device using Apple's Vision framework (OCR). Text extraction runs entirely on your iPhone's Neural Engine without internet transmission.</li>
-                <li><em>Third-Party AI Service (Google Cloud Gemini API):</em> For complex, crumpled, or multi-item handwritten receipts, you may explicitly opt to use Cloud AI enhancement.
+                <li><em>Local On-Device Processing (Receipt OCR &amp; Voice Ordering):</em> By default, receipt photos scanned in Add/Edit Expense are analysed directly on your iPhone using Apple's Vision framework (OCR) with zero internet transmission. Spoken pronunciation of translated foreign menu items also runs 100% offline on-device via Apple's speech synthesiser. (Menu &amp; Sign Translation itself requires Cloud AI.)</li>
+                <li><em>Third-Party AI Service (Google Cloud Gemini API):</em> Used when you opt into Cloud AI receipt enhancement or use the Cloud AI Menu &amp; Sign Translator (requires an internet connection).
                     <ul>
-                        <li><strong>What Data is Sent:</strong> The receipt photo or document image you select/capture, including visible text such as merchant name, date, item descriptions, and prices.</li>
-                        <li><strong>How It is Collected:</strong> Captured or picked directly by the user within the expense creation screen.</li>
+                        <li><strong>What Data is Sent:</strong> Your captured or selected receipt, menu, price board, or sign photo and visible text (merchant/venue name, date, currency, dish/item names, and prices).</li>
+                        <li><strong>How It is Collected:</strong> Captured via camera or selected from your photo library by you inside Add/Edit Expense or Menu &amp; Sign Translator.</li>
                         <li><strong>Who It is Sent To:</strong> Google LLC (Google Cloud Gemini API servers).</li>
-                        <li><strong>All Uses of That Data:</strong> Exclusively for optical character recognition and parsing structured expense line items into your app form. Never used for user profiling, advertising, or marketing.</li>
-                        <li><strong>User Permission & Control:</strong> Transmitted only after you grant explicit in-app consent via our AI transparency prompt. You can revoke this permission at any time in App Settings &gt; Receipt AI Assistance.</li>
-                        <li><strong>Third-Party Protection Guarantee:</strong> In accordance with Guideline 5.1.2(i), we confirm that Google LLC provides equal or greater protection of user data, operating under strict SOC 2, ISO 27001, and GDPR enterprise standards. Under Google Cloud API terms, receipt data is encrypted in transit via TLS 1.3, processed ephemerally in volatile memory, never stored on disk, and never used to train Google's artificial intelligence or machine learning models.</li>
+                        <li><strong>All Uses of That Data:</strong> Exclusively for optical character recognition, foreign-language translation, and structured item/price extraction into your app view. Never used for user profiling, advertising, or marketing.</li>
+                        <li><strong>User Permission &amp; Control:</strong> Transmitted only after you grant explicit in-app consent via our AI transparency prompt. You can revoke this permission at any time in App Settings &gt; AI Receipt &amp; Menu Scanning.</li>
+                        <li><strong>Tiered Data &amp; Model-Training Policy:</strong> Financial receipts are always routed exclusively through our paid private Google Cloud Gemini endpoint (encrypted via TLS 1.3, processed ephemerally in volatile memory, never stored on disk, and never used to train AI models), operating under SOC 2, ISO 27001, and GDPR enterprise standards. Public Menu &amp; Sign translations use Google Gemini's standard tier first (where non-sensitive public menu/sign images may be used by Google to improve AI models) with automatic fallback to our paid private endpoint.</li>
                     </ul>
                 </li>
             </ul>
@@ -205,7 +205,7 @@
     <ul>
         <li><strong>Apple Inc.:</strong> App Store distribution, StoreKit transaction validation, and on-device Vision OCR framework.</li>
         <li><strong>Google Firebase:</strong> Cloud Firestore for encrypted real-time group synchronisation and Firebase Anonymous Authentication.</li>
-        <li><strong>Google Cloud (Gemini API):</strong> Zero-retention, ephemeral multi-modal artificial intelligence for receipt parsing. All data is processed under enterprise data protection commitments ensuring zero storage and zero model training.</li>
+        <li><strong>Google Cloud (Gemini API):</strong> Multi-modal Cloud AI for optional receipt enhancement and Menu &amp; Sign Translation. Financial receipts are routed strictly through Google Cloud's paid private endpoint (ephemeral in-memory processing, zero storage, and zero AI model training), while public menu and sign translations use Google Gemini's standard tier first with automatic private-tier fallback.</li>
         <li><strong>Exchange Rate APIs:</strong> Open-access foreign currency lookup for foreign exchange conversion. No personal user data is ever transmitted.</li>
     </ul>
 
