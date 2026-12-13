@@ -527,7 +527,6 @@ function renderExpensesAndBalances(trip, expenses = [], settlements = []) {
     const cost = rawAmount * effectiveRate;
 
     // Payers credit (supports single payer or joint payers)
-    const payer = exp.paidBy;
     const jointPayers = Array.isArray(exp.jointPayers) ? exp.jointPayers : [];
     const effectivePayers = jointPayers.length > 0 ? jointPayers : (payer ? [payer] : []);
     const creditPerPayer = effectivePayers.length > 0 ? (cost / effectivePayers.length) : 0;
@@ -658,6 +657,24 @@ codeInput.addEventListener("keypress", (e) => {
   }
 });
 
+function isFreeEverydayGroupTrip(tripData) {
+  if (!tripData || tripData.isHostPro === true) return false;
+  if (tripData.isOngoing === true) return true;
+  const raw = String(tripData.eventTypeRaw || "").trim();
+  return [
+    "Home & Everyday",
+    "Daily Expenses",
+    "Everyday & Housemates",
+    "Local & Housemates",
+    "Daily / Everyday Expenses",
+    "Everyday",
+    "Flatmates & Home",
+    "Flatmates",
+    "Housemates",
+    "Home"
+  ].includes(raw);
+}
+
 // Modal Controls & Expense Creation
 function openModal() {
   if (!currentTripData) return;
@@ -665,10 +682,14 @@ function openModal() {
   expTitle.value = "";
   expAmount.value = "";
 
-  // Populate Currencies
+  // Populate Currencies (lock to Home Currency on Free Everyday groups)
   expCurrency.innerHTML = "";
-  const baseCurr = currentTripData.defaultCurrency || "AUD";
-  const common = [baseCurr, "AUD", "USD", "EUR", "GBP", "JPY", "NZD", "SGD", "THB", "IDR"];
+  const homeCurr = String(currentTripData.hostBaseCurrency || currentTripData.defaultCurrency || "AUD").trim().toUpperCase();
+  const baseCurr = currentTripData.defaultCurrency || homeCurr;
+  const isFreeEveryday = isFreeEverydayGroupTrip(currentTripData);
+  const common = isFreeEveryday
+    ? [homeCurr]
+    : [baseCurr, "AUD", "USD", "EUR", "GBP", "JPY", "NZD", "SGD", "THB", "IDR"];
   const uniqueCurrs = Array.from(new Set(common));
   uniqueCurrs.forEach(curr => {
     const opt = document.createElement("option");
@@ -676,7 +697,8 @@ function openModal() {
     opt.textContent = curr;
     expCurrency.appendChild(opt);
   });
-  expCurrency.value = baseCurr;
+  expCurrency.value = isFreeEveryday ? homeCurr : baseCurr;
+  expCurrency.disabled = isFreeEveryday;
 
   // Populate PaidBy
   expPaidBy.innerHTML = "";
@@ -735,7 +757,9 @@ if (addExpenseForm) {
 
     const title = expTitle.value.trim();
     const amount = parseFloat(expAmount.value);
-    const currency = expCurrency.value;
+    const currency = isFreeEverydayGroupTrip(currentTripData)
+      ? String(currentTripData.hostBaseCurrency || currentTripData.defaultCurrency || "AUD").trim().toUpperCase()
+      : expCurrency.value;
     const category = expCategory.value;
     const paidBy = expPaidBy.value;
 
